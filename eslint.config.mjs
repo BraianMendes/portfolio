@@ -184,4 +184,21 @@ export default defineConfig([
       ],
     },
   },
+  // Import leaf modules internally to avoid cycles during Next.js prerendering.
+  ...["projects", "certifications", "search"].map((domain) => ({
+    files: [`lib/${domain}/**/*.{ts,tsx}`],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          paths: [
+            {
+              name: `@/lib/${domain}`,
+              message: "Import directly from the defining file inside this module.",
+            },
+          ],
+        },
+      ],
+    },
+  })),
 ]);

@@ -10,7 +10,7 @@ import {
 } from "@/lib/projects/specifications";
 import { IncludesSearchStrategy } from "@/lib/search/text";
 import { Pipeline, SpecificationStep, SortStep } from "@/lib/projects/pipeline";
-import { mapCertificationToSearchEntity } from "@/lib/certifications";
+import { mapCertificationToSearchEntity } from "@/lib/certifications/mappers";
 
 export type CertificationsFilterState = {
   selectedTags: string[];

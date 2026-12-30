@@ -1,7 +1,9 @@
 "use client";
 
+import type { Book } from "@/lib/books/repository";
+
 import { useMemo } from "react";
-import { Card, CardBody, CardFooter, Image, Input } from "@heroui/react";
+import { Card, CardBody, CardFooter, Input } from "@heroui/react";
 import clsx from "clsx";
 
 import booksDataRaw from "./books.json";
@@ -12,18 +14,7 @@ import { useToggleList } from "@/hooks/useToggleList";
 import { useSearchQuery } from "@/hooks/useSearchQuery";
 import { bookCategoryFilters, getFilterLabel } from "@/config";
 
-type Book = {
-  id: number;
-  title: string;
-  author: string;
-  cover: string;
-  area: string[];
-  year: number;
-  recommendation: string;
-  slug: string;
-};
-
-const booksData: Book[] = booksDataRaw as Book[];
+const booksData: Book[] = booksDataRaw;
 
 function getAllAreas(data: Book[]) {
   const set = new Set<string>();
@@ -156,17 +147,7 @@ export default function BooksPage() {
             className="flex flex-col transition hover:scale-[1.04] hover:shadow-xl rounded-2xl border border-neutral-800 bg-neutral-900"
           >
             <CardBody className="p-0 flex flex-col">
-              <div className="w-full h-[240px] md:h-[320px] bg-neutral-800 flex items-center justify-center rounded-t-2xl overflow-hidden">
-                <Image
-                  alt={book.title}
-                  className="object-contain w-full h-full"
-                  height={320}
-                  src={book.cover}
-                  style={{ maxHeight: 320, maxWidth: "100%" }}
-                  width={220}
-                />
-              </div>
-              <h3 className="font-bold mt-4 mb-1 text-white leading-snug text-base px-4 text-center">
+              <h3 className="font-bold mt-4 mb-1 text-white leading-snug text-base px-4">
                 {book.title}
               </h3>
             </CardBody>

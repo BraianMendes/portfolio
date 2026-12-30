@@ -48,7 +48,7 @@ export default function TagsDemo() {
       id: "3",
       title: "Portfolio Website",
       overview:
-        "A modern, performant, and accessible portfolio to present my work, learning journey, and thoughts on software engineering. Includes sections for projects, certifications, books, blog, and about.",
+        "A modern, performant, and accessible portfolio to present my work, learning journey, and thoughts on software engineering. Includes sections for projects, certifications, books, and about.",
       tags: ["Portfolio", "Next.js", "React", "UI/UX", "TypeScript"],
       tools: ["Tailwind CSS", "HeroUI", "Framer Motion", "next-themes"],
     },

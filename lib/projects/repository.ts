@@ -1,5 +1,5 @@
 import type { ProjectListItem } from "@/types/domain";
-import type { IProjectsRepository } from "@/lib/projects";
+import type { IProjectsRepository } from "@/lib/projects/repository.types";
 
 import { z, type ZodIssue } from "zod";
 

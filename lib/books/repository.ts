@@ -4,7 +4,6 @@ export type Book = {
   id: number;
   title: string;
   author: string;
-  cover: string;
   area: string[];
   year: number;
   recommendation: string;
@@ -15,7 +14,6 @@ const bookSchema = z.object({
   id: z.number(),
   title: z.string(),
   author: z.string(),
-  cover: z.string(),
   area: z.array(z.string()),
   year: z.number(),
   recommendation: z.string(),
