@@ -4,14 +4,13 @@
   "subtitle": "Modern, accessible, and filterable portfolio built with Next.js, React, and Tailwind CSS",
   "tags": ["Portfolio", "Web Development", "Frontend"],
   "coverImage": "/next.svg",
-  "githubUrl": "https://github.com/BraianMendes/braian-portfolio",
+  "githubUrl": "https://github.com/BraianMendes/portfolio",
   "demoUrl": "",
-  "description": "Personal portfolio built with Next.js, React, and Tailwind CSS. Showcases my projects, certifications, recommended books, and blog posts. Features advanced filtering, responsive and accessible UI, and a modern developer experience.",
-  "overview": "A modern, performant, and accessible portfolio to present my work, learning journey, and thoughts on software engineering. Includes sections for projects, certifications, books, blog, and about.",
+  "description": "Personal portfolio built with Next.js, React, and Tailwind CSS. Visitors can search and filter projects, certifications, and recommended books.",
+  "overview": "I built this site to share my software projects, certifications, and reading notes. Each project links to its source code and explains how it works.",
   "howItWorks": [
     "Visitors can browse and filter projects, certifications, and books.",
     "Each section provides detailed information and links.",
-    "Blog and documentation sections for sharing knowledge and guides.",
     "Responsive and theme-aware UI for all devices."
   ],
   "features": [
@@ -25,7 +24,6 @@
     "Projects: Curated list of software projects with filtering and search.",
     "Certifications: Professional certifications, filterable by area, year, and institution.",
     "Books: Recommended books with filters and personal notes.",
-    "Blog: Articles and studies on technology and career (coming soon).",
     "About: Information about my background and passion for software engineering."
   ],
   "techStack": [
@@ -39,7 +37,6 @@
   ],
   "codeSnippet": "import { ThemeProvider } from 'next-themes';\n\nexport default function App({ Component, pageProps }) {\n  return (\n    <ThemeProvider attribute=\"class\">\n      <Component {...pageProps} />\n    </ThemeProvider>\n  );\n}",
   "limitations": [
-    "Blog and documentation sections are under construction.",
-    "Continuously evolving with new features and content."
+    "Updating the collections requires editing JSON files and redeploying the site."
   ]
 }

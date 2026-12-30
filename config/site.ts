@@ -21,10 +21,6 @@ export const siteConfig = {
       href: "/books",
     },
     {
-      label: "Blog",
-      href: "/blog",
-    },
-    {
       label: "About",
       href: "/about",
     },
