@@ -6,7 +6,7 @@ import type { SortStrategy } from "@/lib/projects/sorting";
 import {
   filterCertifications,
   type CertificationsFilterState,
-} from "@/lib/certifications";
+} from "@/lib/certifications/filtering";
 import { getDefaultSearchStrategy } from "@/lib/search/factory";
 
 export class CertificationsFilterConfigurator {

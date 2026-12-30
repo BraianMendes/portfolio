@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import {
   Navbar as HeroUINavbar,
   NavbarContent,
@@ -15,14 +18,26 @@ import clsx from "clsx";
 import { Github } from "@/components/icons";
 import { siteConfig } from "@/config";
 
-const navItems = [...siteConfig.navItems];
+const { navItems } = siteConfig;
 
 export const Navbar = () => {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
-    <HeroUINavbar className="h-12 py-0" maxWidth="xl" position="sticky">
+    <HeroUINavbar
+      className="h-12 py-0"
+      isMenuOpen={menuOpen}
+      maxWidth="xl"
+      position="sticky"
+      onMenuOpenChange={setMenuOpen}
+    >
       <NavbarContent className="basis-1/5 sm:basis-full" justify="start">
         <NavbarBrand as="li" className="gap-2 max-w-fit">
-          <NextLink className="flex items-center gap-1" href="/">
+          <NextLink
+            className="flex items-center gap-1"
+            href="/"
+            onClick={() => setMenuOpen(false)}
+          >
             <span className="font-semibold text-sm tracking-tight text-inherit">
               Braian&apos;s Portfolio
             </span>
@@ -46,14 +61,11 @@ export const Navbar = () => {
         </ul>
       </NavbarContent>
 
-      <NavbarContent
-        className="hidden sm:flex basis-1/5 sm:basis-full"
-        justify="end"
-      >
-        <NavbarItem className="hidden sm:flex gap-2">
+      <NavbarContent className="basis-1/5 sm:basis-full" justify="end">
+        <NavbarItem className="flex gap-2">
           <Link
             isExternal
-            aria-label="Github"
+            aria-label="GitHub"
             href={siteConfig.links.github}
             rel="noopener noreferrer"
           >
@@ -71,35 +83,25 @@ export const Navbar = () => {
             Contact Me
           </Button>
         </NavbarItem>
+        <NavbarItem className="lg:hidden">
+          <NavbarMenuToggle />
+        </NavbarItem>
       </NavbarContent>
 
-      <NavbarContent className="sm:hidden basis-1 pl-4" justify="end">
-        <Link
-          isExternal
-          aria-label="Github"
-          href={siteConfig.links.github}
-          rel="noopener noreferrer"
-        >
-          <Github className="text-default-500 w-5 h-5" />
-        </Link>
-        <NavbarMenuToggle />
-      </NavbarContent>
-
-      <NavbarMenu>
-        <div className="mx-4 mt-2 flex flex-col gap-2">
-          {navItems.map((item, index) => (
-            <NavbarMenuItem key={`${item.href}-${index}`}>
-              <Link
-                className="font-normal"
-                color="foreground"
-                href={item.href}
-                size="sm"
-              >
-                {item.label}
-              </Link>
-            </NavbarMenuItem>
-          ))}
-        </div>
+      <NavbarMenu className="gap-2 px-10 pt-2">
+        {navItems.map((item) => (
+          <NavbarMenuItem key={item.href}>
+            <Link
+              className="font-normal"
+              color="foreground"
+              href={item.href}
+              size="md"
+              onPress={() => setMenuOpen(false)}
+            >
+              {item.label}
+            </Link>
+          </NavbarMenuItem>
+        ))}
       </NavbarMenu>
     </HeroUINavbar>
   );

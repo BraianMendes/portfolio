@@ -95,7 +95,6 @@ export default function CertificationsPage() {
   }
   function closeModal() {
     setModalOpen(false);
-    setTimeout(() => setModalCert(null), 200);
   }
 
   return (
@@ -169,20 +168,16 @@ export default function CertificationsPage() {
           <Card
             key={cert.id}
             isHoverable
-            isPressable
-            className="flex flex-col cursor-pointer min-h-[340px] bg-neutral-900 border border-neutral-800 shadow-lg transition duration-150 ease-out hover:shadow-xl focus:shadow-xl active:shadow-lg"
-            onClick={() => openModal(cert, "card")}
+            className="relative flex flex-col cursor-pointer min-h-[340px] bg-neutral-900 border border-neutral-800 shadow-lg transition duration-150 ease-out hover:shadow-xl focus:shadow-xl active:shadow-lg"
           >
-            <CardBody className="p-0 flex flex-col">
+            <CardBody className="static p-0 flex flex-col">
               <button
+                aria-haspopup="dialog"
                 aria-label={`View certificate ${cert.title} in detail`}
-                className="w-full h-[140px] bg-neutral-800 flex items-center justify-center rounded-t-2xl overflow-hidden group relative cursor-zoom-in"
+                className="relative z-10 w-full h-[140px] bg-neutral-800 flex items-center justify-center rounded-t-2xl overflow-hidden group relative cursor-zoom-in"
                 style={{ minHeight: 140, maxHeight: 180 }}
                 type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  openModal(cert, "image");
-                }}
+                onClick={() => openModal(cert, "image")}
               >
                 <Image
                   alt={cert.title}
@@ -194,7 +189,14 @@ export default function CertificationsPage() {
                 />
               </button>
               <h3 className="font-bold mt-4 mb-1 text-white leading-snug text-base px-4 self-start text-center">
-                {cert.title}
+                <button
+                  aria-haspopup="dialog"
+                  className="after:absolute after:inset-0 focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-primary"
+                  type="button"
+                  onClick={() => openModal(cert, "card")}
+                >
+                  {cert.title}
+                </button>
               </h3>
             </CardBody>
 
@@ -259,7 +261,7 @@ export default function CertificationsPage() {
             leaveFrom="scale-100 opacity-100"
             leaveTo="scale-90 opacity-0"
           >
-            <Dialog.Panel className="relative z-50 bg-neutral-950 rounded-2xl p-4 max-w-2xl w-full flex flex-col items-center outline-none shadow-2xl">
+            <Dialog.Panel className="relative z-50 max-h-[90dvh] overflow-y-auto bg-neutral-950 rounded-2xl p-4 max-w-2xl w-full flex flex-col items-center outline-none shadow-2xl">
               <button
                 aria-label="Close modal"
                 className="absolute top-3 right-3 p-2 rounded-full bg-neutral-900/70 hover:bg-neutral-800 hover:text-white cursor-pointer transition z-50"

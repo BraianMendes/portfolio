@@ -42,7 +42,7 @@
   },
   {
     "id": "ai-medical-prescription-reader",
-    "title": "AI Medicine Reader",
+    "title": "Intelligent Medical Prescription Reader",
     "description": "Proof of Concept (POC) web app built with Next.js, demonstrating OCR and NLP to read, interpret, and standardize information from medical prescriptions in image format. Automates reading and understanding prescriptions using AI, making the process faster, safer, and less prone to human error. Uses Tesseract.js for OCR and compromise for NLP to extract and normalize drug names, dosages, and quantities, even with writing variations or OCR errors. Not intended for production or real medical use.",
     "overview": "Uploads a prescription image, extracts text with Tesseract.js, processes and normalizes with compromise NLP, and returns structured drug info. Uses a local, simplified database for simulation.",
     "howItWorks": [
@@ -69,17 +69,16 @@
     "image": "/next.svg",
     "tags": ["AI", "Healthcare", "OCR", "NLP"],
     "slug": "ai-medical-prescription-reader",
-    "githubUrl": "https://github.com/BraianMendes/AI_Medical_Prescription_Reader"
+    "githubUrl": "https://github.com/BraianMendes/ai_medicine_prescription_reader"
   },
   {
     "id": "braian-portfolio",
     "title": "Braian Mendes Portfolio",
-    "description": "Personal portfolio built with Next.js, React, and Tailwind CSS. Showcases my projects, certifications, recommended books, and blog posts. Features advanced filtering, responsive and accessible UI, and a modern developer experience.",
-    "overview": "A modern, performant, and accessible portfolio to present my work, learning journey, and thoughts on software engineering. Includes sections for projects, certifications, books, blog, and about.",
+    "description": "Personal portfolio built with Next.js, React, and Tailwind CSS. Visitors can search and filter projects, certifications, and recommended books.",
+    "overview": "I built this site to share my software projects, certifications, and reading notes. Each project links to its source code and explains how it works.",
     "howItWorks": [
       "Visitors can browse and filter projects, certifications, and books.",
       "Each section provides detailed information and links.",
-      "Blog and documentation sections for sharing knowledge and guides.",
       "Responsive and theme-aware UI for all devices."
     ],
     "tools": [
@@ -92,12 +91,11 @@
       "Framer Motion"
     ],
     "limitations": [
-      "Blog and documentation sections are under construction.",
-      "Continuously evolving with new features and content."
+      "Updating the collections requires editing JSON files and redeploying the site."
     ],
     "image": "/next.svg",
     "tags": ["Portfolio", "Web Development", "Frontend"],
     "slug": "braian-portfolio",
-    "githubUrl": "https://github.com/BraianMendes/braian-portfolio"
+    "githubUrl": "https://github.com/BraianMendes/portfolio"
   }
 ]

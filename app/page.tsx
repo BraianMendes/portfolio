@@ -18,7 +18,7 @@ export default function Home() {
         Software Engineer crafting AI-powered solutions.
       </p>
 
-      <div className="flex gap-4 mt-8">
+      <div className="mt-8 flex flex-wrap justify-center gap-4">
         <Link
           className={buttonStyles({
             color: "primary",

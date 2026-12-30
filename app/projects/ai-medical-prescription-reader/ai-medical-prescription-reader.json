@@ -4,7 +4,7 @@
   "subtitle": "POC for intelligent reading of medical prescriptions with OCR and NLP",
   "tags": ["AI", "Healthcare", "OCR", "NLP"],
   "coverImage": "/next.svg",
-  "githubUrl": "https://github.com/BraianMendes/AI_Medical_Prescription_Reader",
+  "githubUrl": "https://github.com/BraianMendes/ai_medicine_prescription_reader",
   "demoUrl": "",
   "description": "POC web app using Next.js, Tesseract.js (OCR), and Compromise (NLP) to read, interpret, and standardize information extracted from medical prescriptions in image format. Automates the reading and understanding of prescriptions using AI, making the process faster, safer, and less prone to human error.",
   "overview": "Automates the reading and understanding of medical prescriptions using artificial intelligence. Uses advanced NLP techniques to interpret extracted texts, even with writing variations, OCR errors, or different prescription formats.",
