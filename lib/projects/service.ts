@@ -1,17 +1,17 @@
 import type { ProjectListItem } from "@/types/domain";
 import type { TechFilter } from "@/config";
-import type { SortStrategy } from "@/lib/projects";
-import type { ProjectsFilterState } from "@/lib/projects";
+import type { SortStrategy } from "@/lib/projects/sorting";
+import type { ProjectsFilterState } from "@/lib/projects/types";
 import type { NormalizableProject, SearchStrategy } from "@/lib/search/text";
 import type { Result } from "@/lib/result";
-import type { IProjectsRepository } from "@/lib/projects";
+import type { IProjectsRepository } from "@/lib/projects/repository.types";
 
-import { projectsRepository } from "@/lib/projects";
+import { projectsRepository } from "@/lib/projects/repository";
 import {
   CachingProjectsRepository,
   LoggingProjectsRepository,
 } from "@/lib/projects/repository.decorators";
-import { ProjectsFilterConfigurator } from "@/lib/projects";
+import { ProjectsFilterConfigurator } from "@/lib/projects/configurator";
 import { getDefaultSearchStrategy } from "@/lib/search/factory";
 import { ok, err } from "@/lib/result";
 
