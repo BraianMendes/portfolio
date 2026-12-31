@@ -64,6 +64,10 @@ export function pageMetadata(
     title,
     description,
     alternates: { canonical: url },
+    robots:
+      process.env.VERCEL_ENV === "preview"
+        ? { index: false }
+        : { "max-image-preview": "large" },
     openGraph: {
       type: "website",
       url,

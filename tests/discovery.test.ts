@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import sitemap from "@/app/sitemap";
 import robots from "@/app/robots";
@@ -6,6 +6,22 @@ import manifest from "@/app/manifest";
 import { covers, origin, pageMetadata } from "@/lib/identity";
 
 describe("search discovery", () => {
+  beforeEach(() => {
+    vi.stubEnv("VERCEL_ENV", "production");
+  });
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
+  it("does not advertise previews to crawlers", () => {
+    vi.stubEnv("VERCEL_ENV", "preview");
+    expect(robots().sitemap).toBeUndefined();
+    expect(sitemap()).toEqual([]);
+    expect(pageMetadata("home", "Home", "Preview").robots).toMatchObject({
+      index: false,
+    });
+  });
+
   it("lists each public canonical once and omits redirects and query strings", () => {
     const urls = sitemap().map(({ url }) => url);
 

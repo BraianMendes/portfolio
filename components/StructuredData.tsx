@@ -74,6 +74,7 @@ export function SourceData({ project }: { project: Project }) {
         description: project.subtitle,
         url: new URL(`/projects/${project.id}`, origin).href,
         image: new URL(project.coverImage, origin).href,
+        isPartOf: { "@id": new URL("/#website", origin).href },
         codeRepository: project.githubUrl,
         author: person,
       }}
