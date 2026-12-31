@@ -3,6 +3,7 @@
 import { Fragment } from "react";
 import { Popover, Transition } from "@headlessui/react";
 
+import styles from "@/components/ui.module.css";
 import { ChevronDown, Check } from "@/components/icons";
 
 type MultiSelectPopoverProps<T extends string | number> = {
@@ -36,55 +37,58 @@ export function MultiSelectPopover<T extends string | number>({
       {({ open }) => (
         <>
           <Popover.Button
-            className={`inline-flex h-10 items-center gap-1.5 rounded-xl border bg-neutral-900 px-3 text-sm font-medium hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400 ${open || selected.length ? "border-primary-500 text-blue-300" : "border-neutral-700 text-neutral-200"}`}
+            className={`${styles.control} inline-flex h-10 items-center gap-1.5 px-3 text-sm font-medium ${open || selected.length ? styles.selected : ""}`}
           >
             {selected.length ? `${label}: ${selected.length}` : label}
             <ChevronDown
               aria-hidden
-              className={`w-4 h-4 transition-transform ${open ? "rotate-180" : ""}`}
+              className={`w-4 h-4 motion-safe:transition-transform ${open ? "rotate-180" : ""}`}
             />
           </Popover.Button>
           <Transition
             as={Fragment}
-            enter="transition duration-150 ease-out"
-            enterFrom="opacity-0 scale-95 -translate-y-2"
+            enter="motion-safe:transition motion-safe:duration-150 ease-out"
+            enterFrom="opacity-0 motion-safe:scale-95 motion-safe:-translate-y-2"
             enterTo="opacity-100 scale-100 translate-y-0"
-            leave="transition duration-100 ease-in"
+            leave="motion-safe:transition motion-safe:duration-100 ease-in"
             leaveFrom="opacity-100 scale-100 translate-y-0"
-            leaveTo="opacity-0 scale-95 -translate-y-2"
+            leaveTo="opacity-0 motion-safe:scale-95 motion-safe:-translate-y-2"
           >
             <Popover.Panel
               anchor={{ to: "bottom start", gap: 6, padding: 12 }}
-              className="z-50 flex max-h-72 w-56 max-w-[calc(100vw-1.5rem)] flex-col overflow-auto rounded-xl border border-neutral-700 bg-neutral-900 text-sm shadow-xl"
+              className={`${styles.panel} z-50 w-56 max-w-[calc(100vw-1.5rem)] overflow-auto text-sm`}
             >
-              <button
-                className={`shrink-0 text-left px-3 py-2.5 rounded-xl transition hover:bg-primary-900/10 focus:bg-primary-900/10 ${!selected.length ? "text-blue-300 font-semibold" : "text-neutral-200"}`}
-                type="button"
-                onClick={clearAll}
-              >
-                {allLabel}
-              </button>
-              <div className="shrink-0 h-px bg-neutral-800 my-1" />
-              {items.map((item) => (
-                <label
-                  key={String(item)}
-                  className={`flex items-center gap-2 px-3 py-2.5 cursor-pointer hover:bg-primary-900/10 rounded-xl transition ${selected.includes(item) ? "text-blue-300 font-semibold" : "text-neutral-200"}`}
+              {/* Let the anchored panel shrink to the viewport without resizing its list. */}
+              <div className="flex max-h-72 flex-col overflow-y-auto p-1.5">
+                <button
+                  className={`${styles.option} shrink-0 text-left px-2.5 py-2.5 ${!selected.length ? styles.selected : ""}`}
+                  type="button"
+                  onClick={clearAll}
                 >
-                  <input
-                    checked={selected.includes(item)}
-                    className="mr-1 size-4 shrink-0 rounded accent-primary-500"
-                    type="checkbox"
-                    onChange={() => toggleItem(item)}
-                  />
-                  {String(item)}
-                  {selected.includes(item) && (
-                    <Check
-                      aria-hidden
-                      className="w-4 h-4 shrink-0 text-blue-300 ml-auto"
+                  {allLabel}
+                </button>
+                <div className="shrink-0 h-px bg-slate-300/15 my-1" />
+                {items.map((item) => (
+                  <label
+                    key={String(item)}
+                    className={`${styles.option} flex items-center gap-2 px-2.5 py-2.5 cursor-pointer ${selected.includes(item) ? styles.selected : ""}`}
+                  >
+                    <input
+                      checked={selected.includes(item)}
+                      className="mr-1 size-4 shrink-0 rounded accent-primary-500"
+                      type="checkbox"
+                      onChange={() => toggleItem(item)}
                     />
-                  )}
-                </label>
-              ))}
+                    {String(item)}
+                    {selected.includes(item) && (
+                      <Check
+                        aria-hidden
+                        className="w-4 h-4 shrink-0 text-blue-300 ml-auto"
+                      />
+                    )}
+                  </label>
+                ))}
+              </div>
             </Popover.Panel>
           </Transition>
         </>

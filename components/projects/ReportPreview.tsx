@@ -4,7 +4,7 @@ import { useRef } from "react";
 import Image from "next/image";
 import { Expand, X } from "lucide-react";
 
-import styles from "./project.module.css";
+import styles from "../ui.module.css";
 
 const report = {
   src: "/projects/report-sample.webp",

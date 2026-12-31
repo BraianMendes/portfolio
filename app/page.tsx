@@ -1,6 +1,7 @@
 import { button as buttonStyles } from "@heroui/theme";
 import { Link } from "@heroui/link";
 
+import styles from "@/components/ui.module.css";
 import { Github } from "@/components/icons";
 import { siteConfig } from "@/config";
 import { pageMetadata } from "@/lib/identity";
@@ -25,7 +26,7 @@ export default function Home() {
 
       <p className="mt-4 font-medium text-lg leading-snug lg:text-[1.375rem]">
         {siteConfig.role}{" "}
-        <span className="mt-1 block font-normal text-base text-default-500 lg:text-lg">
+        <span className="mt-1 block font-normal text-base text-slate-400 lg:text-lg">
           Distributed systems &amp; AI
         </span>
       </p>
@@ -47,7 +48,7 @@ export default function Home() {
           className={buttonStyles({
             size: "lg",
             variant: "bordered",
-            className: "rounded-[10px] border border-default-300 gap-2",
+            className: `${styles.control} gap-2`,
           })}
           href={siteConfig.links.github}
         >
