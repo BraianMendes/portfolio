@@ -7,7 +7,7 @@ const person = {
   name: author,
   jobTitle: role,
   url: origin.href,
-  sameAs: [siteConfig.links.github],
+  sameAs: [siteConfig.links.github, siteConfig.links.linkedin],
   knowsAbout: [
     "Distributed systems",
     "AI applications",

@@ -1,3 +1,6 @@
+import { ArrowUpRight } from "lucide-react";
+
+import { siteConfig } from "@/config/site";
 import { title } from "@/components/primitives";
 import { pageMetadata } from "@/lib/identity";
 import { ProfileData } from "@/components/StructuredData";
@@ -18,6 +21,16 @@ export default function AboutPage() {
         distributed systems and AI applications. I also evaluate how well AI
         agents write code and use tools.
       </p>
+      <a
+        aria-label="Braian Mendes on LinkedIn"
+        className="mt-4 inline-flex min-h-11 items-center gap-1 rounded px-2 text-sm text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-primary"
+        href={siteConfig.links.linkedin}
+        rel="noopener noreferrer"
+        target="_blank"
+      >
+        LinkedIn
+        <ArrowUpRight aria-hidden size={16} />
+      </a>
     </div>
   );
 }

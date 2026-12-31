@@ -5,7 +5,7 @@ import { author } from "@/lib/identity";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: siteConfig.name,
+    name: author,
     short_name: author,
     description: siteConfig.description,
     lang: "en",

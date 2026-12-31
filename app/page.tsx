@@ -20,7 +20,7 @@ export default function Home() {
       <h1 className={title()}>
         Hi, I’m{" "}
         <span className="text-primary max-sm:block max-sm:text-[clamp(1.625rem,8vw,2.3rem)]">
-          Braian Mendes
+          {siteConfig.author}
         </span>
       </h1>
 

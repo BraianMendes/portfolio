@@ -4,8 +4,7 @@ import projects from "@/app/projects/projects.json";
 import { siteConfig } from "@/config/site";
 
 export const origin = new URL("https://www.braian.co");
-export const author = "Braian Mendes";
-export const role = "Senior Software Engineer";
+export const { author, role } = siteConfig;
 export const cardSize = { width: 1200, height: 630 };
 
 export const covers = [
@@ -13,8 +12,8 @@ export const covers = [
   {
     id: "about",
     path: "/about",
-    title: "About Braian Mendes",
-    caption: "Distributed systems and AI agent evaluation",
+    title: "About",
+    caption: "Distributed systems · Coding agents",
   },
   {
     id: "projects",
@@ -26,13 +25,13 @@ export const covers = [
     id: "certifications",
     path: "/certifications",
     title: "Certifications",
-    caption: "AI, cloud computing and data analytics",
+    caption: "AI · Cloud computing · Analytics",
   },
   {
     id: "books",
     path: "/books",
     title: "Books",
-    caption: "Reading recommendations for engineers",
+    caption: "Reading list for engineers",
   },
   ...projects.map(({ slug, title, tags }) => ({
     id: slug,
@@ -41,6 +40,19 @@ export const covers = [
     caption: tags.slice(0, 3).join(" · "),
   })),
 ];
+
+function shareTitle(id: string, title: string) {
+  if (id === "home") return siteConfig.name;
+
+  return title.includes(author) ? title : `${title} | ${author}`;
+}
+
+// Keep the raw project catalog out of the navigation client bundle.
+export const sharePages = covers.map(({ id, path, title }) => ({
+  path,
+  title: shareTitle(id, title),
+  url: path === "/" ? origin.origin : new URL(path, origin).href,
+}));
 
 export function pageMetadata(
   id: string,
@@ -52,16 +64,16 @@ export function pageMetadata(
   if (!cover) throw new Error(`Missing cover for ${id}`);
 
   const url = new URL(cover.path, origin);
-  const fullTitle = id === "home" ? title : `${title} | ${author}`;
+  const fullTitle = shareTitle(id, title);
   const image = {
     ...cardSize,
     url: new URL(`/share/${id}.png`, origin),
-    alt: `${cover.title} — ${cover.caption}`,
+    alt: `${id === "home" ? author : fullTitle} — ${cover.caption}`,
     type: "image/png",
   };
 
   return {
-    title,
+    title: { absolute: fullTitle },
     description,
     alternates: { canonical: url },
     robots:
@@ -73,7 +85,7 @@ export function pageMetadata(
       url,
       title: fullTitle,
       description,
-      siteName: siteConfig.name,
+      siteName: author,
       locale: "en_US",
       images: [image],
     },
