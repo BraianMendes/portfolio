@@ -1,5 +1,6 @@
 import { title } from "@/components/primitives";
 import { pageMetadata } from "@/lib/identity";
+import { ProfileData } from "@/components/StructuredData";
 
 export const metadata = pageMetadata(
   "about",
@@ -10,6 +11,7 @@ export const metadata = pageMetadata(
 export default function AboutPage() {
   return (
     <div className="min-h-[60vh] flex flex-col items-center justify-center px-4 py-12">
+      <ProfileData />
       <h1 className={title()}>About</h1>
       <p className="mt-6 text-lg text-gray-400 text-center max-w-md">
         I’m Braian Mendes, a software engineer based in Brazil. I build

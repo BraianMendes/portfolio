@@ -1,6 +1,7 @@
 import data from "./ai-client-reports.json";
 
 import { pageMetadata } from "@/lib/identity";
+import { SourceData } from "@/components/StructuredData";
 
 export const metadata = pageMetadata(
   "ai-client-reports",
@@ -13,5 +14,10 @@ export default function ProjectLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  return (
+    <>
+      <SourceData project={data} />
+      {children}
+    </>
+  );
 }

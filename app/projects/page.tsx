@@ -31,6 +31,20 @@ export default async function ProjectsPage() {
     <div className="px-4 sm:px-8 py-6 max-w-[1440px] mx-auto">
       <h1 className={title()}>{getUILabel("projectsTitle")}</h1>
 
+      <noscript>
+        <ul className="mt-8 space-y-4">
+          {[...projectsData]
+            .sort((a, b) => a.title.localeCompare(b.title, "en"))
+            .map((project) => (
+              <li key={project.id}>
+                <a className="underline" href={`/projects/${project.slug}`}>
+                  {project.title}
+                </a>
+              </li>
+            ))}
+        </ul>
+      </noscript>
+
       <Suspense>
         <ProjectsClient projects={projectsData} />
       </Suspense>
