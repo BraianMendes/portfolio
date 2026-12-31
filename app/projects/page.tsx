@@ -33,13 +33,15 @@ export default async function ProjectsPage() {
 
       <noscript>
         <ul className="mt-8 space-y-4">
-          {projectsData.map((project) => (
-            <li key={project.id}>
-              <a className="underline" href={`/projects/${project.slug}`}>
-                {project.title}
-              </a>
-            </li>
-          ))}
+          {[...projectsData]
+            .sort((a, b) => a.title.localeCompare(b.title, "en"))
+            .map((project) => (
+              <li key={project.id}>
+                <a className="underline" href={`/projects/${project.slug}`}>
+                  {project.title}
+                </a>
+              </li>
+            ))}
         </ul>
       </noscript>
 
