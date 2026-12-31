@@ -1,11 +1,23 @@
 import data from "./ai-medical-prescription-reader.json";
 
-export const metadata = { title: data.title, description: data.subtitle };
+import { pageMetadata } from "@/lib/identity";
+import { SourceData } from "@/components/StructuredData";
+
+export const metadata = pageMetadata(
+  "ai-medical-prescription-reader",
+  data.title,
+  data.subtitle,
+);
 
 export default function ProjectLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  return (
+    <>
+      <SourceData project={data} />
+      {children}
+    </>
+  );
 }

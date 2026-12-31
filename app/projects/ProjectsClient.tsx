@@ -31,7 +31,6 @@ export function ProjectsClient({ projects }: Props) {
       <ProjectFilterBar
         allTags={allTags}
         allTools={allTools}
-        className="mt-8"
         clearAll={clearAll}
         searchText={searchText}
         selectedGroups={selectedGroups}

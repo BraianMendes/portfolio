@@ -1,33 +1,42 @@
-"use client";
-
 import { button as buttonStyles } from "@heroui/theme";
 import { Link } from "@heroui/link";
 
 import { Github } from "@/components/icons";
-import { title, subtitle } from "@/components/primitives";
 import { siteConfig } from "@/config";
+import { pageMetadata } from "@/lib/identity";
+import { WebsiteData } from "@/components/StructuredData";
+
+export const metadata = pageMetadata(
+  "home",
+  siteConfig.name,
+  siteConfig.description,
+);
 
 export default function Home() {
   return (
-    <section className="relative min-h-[80svh] py-8 flex flex-col items-center justify-center text-center px-4">
-      <h1 className={title()}>
-        Hi, I’m{" "}
-        <span className="text-primary max-sm:block max-sm:text-[clamp(1.625rem,8vw,2.3rem)]">
-          Braian Mendes
+    <section className="home-hero flex flex-col items-center text-center">
+      <WebsiteData />
+      <h1 className="leading-[1.05]">
+        <span className="home-greeting">Hi, I’m</span>{" "}
+        <span className="home-name text-primary dark:text-[#429fff]">
+          {siteConfig.author}
         </span>
       </h1>
 
-      <p className={subtitle({ class: "mt-4 max-w-xl text-balance" })}>
-        Senior Software Engineer specializing in distributed systems and AI.
+      <p className="mt-4 font-medium text-lg leading-snug lg:text-[1.375rem]">
+        {siteConfig.role}{" "}
+        <span className="mt-1 block font-normal text-base text-default-500 lg:text-lg">
+          Distributed systems &amp; AI
+        </span>
       </p>
 
-      <div className="mt-8 flex flex-wrap justify-center gap-4">
+      <div className="home-actions mt-8 flex flex-wrap justify-center gap-2.5 sm:gap-3">
         <Link
           className={buttonStyles({
             color: "primary",
             size: "lg",
             variant: "shadow",
-            radius: "full",
+            className: "rounded-[10px]",
           })}
           href="/projects"
         >
@@ -38,11 +47,11 @@ export default function Home() {
           className={buttonStyles({
             size: "lg",
             variant: "bordered",
-            radius: "full",
+            className: "rounded-[10px] border border-default-300 gap-2",
           })}
           href={siteConfig.links.github}
         >
-          <Github className="mr-2" size={20} />
+          <Github aria-hidden size={18} />
           GitHub
         </Link>
       </div>

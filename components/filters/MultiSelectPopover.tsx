@@ -36,11 +36,12 @@ export function MultiSelectPopover<T extends string | number>({
       {({ open }) => (
         <>
           <Popover.Button
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl shadow transition text-base font-medium border border-neutral-700 bg-neutral-900 hover:bg-neutral-800 outline-none ${open ? "ring-2 ring-primary-500" : ""} ${selected.length ? "text-primary-400" : "text-neutral-200"}`}
+            className={`inline-flex h-10 items-center gap-1.5 rounded-xl border bg-neutral-900 px-3 text-sm font-medium hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400 ${open || selected.length ? "border-primary-500 text-blue-300" : "border-neutral-700 text-neutral-200"}`}
           >
             {selected.length ? `${label}: ${selected.length}` : label}
             <ChevronDown
-              className={`w-4 h-4 ml-1 transition-transform ${open ? "rotate-180" : ""}`}
+              aria-hidden
+              className={`w-4 h-4 transition-transform ${open ? "rotate-180" : ""}`}
             />
           </Popover.Button>
           <Transition
@@ -52,29 +53,35 @@ export function MultiSelectPopover<T extends string | number>({
             leaveFrom="opacity-100 scale-100 translate-y-0"
             leaveTo="opacity-0 scale-95 -translate-y-2"
           >
-            <Popover.Panel className="absolute z-20 mt-2 w-56 rounded-xl shadow-2xl bg-neutral-900 ring-1 ring-black/30 flex flex-col max-h-72 overflow-auto">
+            <Popover.Panel
+              anchor={{ to: "bottom start", gap: 6, padding: 12 }}
+              className="z-50 flex max-h-72 w-56 max-w-[calc(100vw-1.5rem)] flex-col overflow-auto rounded-xl border border-neutral-700 bg-neutral-900 text-sm shadow-xl"
+            >
               <button
-                className={`text-left px-4 py-2 rounded-xl transition hover:bg-primary-900/10 focus:bg-primary-900/10 ${!selected.length ? "text-primary-400 font-semibold" : "text-neutral-200"}`}
+                className={`shrink-0 text-left px-3 py-2.5 rounded-xl transition hover:bg-primary-900/10 focus:bg-primary-900/10 ${!selected.length ? "text-blue-300 font-semibold" : "text-neutral-200"}`}
                 type="button"
                 onClick={clearAll}
               >
                 {allLabel}
               </button>
-              <div className="h-px bg-neutral-800 my-1" />
+              <div className="shrink-0 h-px bg-neutral-800 my-1" />
               {items.map((item) => (
                 <label
                   key={String(item)}
-                  className={`flex items-center gap-2 px-4 py-2 cursor-pointer hover:bg-primary-900/10 rounded-xl transition ${selected.includes(item) ? "text-primary-400 font-semibold" : "text-neutral-200"}`}
+                  className={`flex items-center gap-2 px-3 py-2.5 cursor-pointer hover:bg-primary-900/10 rounded-xl transition ${selected.includes(item) ? "text-blue-300 font-semibold" : "text-neutral-200"}`}
                 >
                   <input
                     checked={selected.includes(item)}
-                    className="accent-primary-500 rounded mr-2"
+                    className="mr-1 size-4 shrink-0 rounded accent-primary-500"
                     type="checkbox"
                     onChange={() => toggleItem(item)}
                   />
                   {String(item)}
                   {selected.includes(item) && (
-                    <Check className="w-4 h-4 text-primary-400 ml-auto" />
+                    <Check
+                      aria-hidden
+                      className="w-4 h-4 shrink-0 text-blue-300 ml-auto"
+                    />
                   )}
                 </label>
               ))}
