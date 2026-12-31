@@ -1,10 +1,11 @@
 import { title } from "@/components/primitives";
+import { pageMetadata } from "@/lib/identity";
 
-export const metadata = {
-  title: "About",
-  description:
-    "I’m Braian Mendes, a software engineer based in Brazil. I build distributed systems and AI applications and evaluate coding agents.",
-};
+export const metadata = pageMetadata(
+  "about",
+  "About",
+  "I’m Braian Mendes, a software engineer based in Brazil. I build distributed systems and AI applications and evaluate coding agents.",
+);
 
 export default function AboutPage() {
   return (
