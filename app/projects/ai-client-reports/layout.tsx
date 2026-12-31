@@ -1,6 +1,12 @@
 import data from "./ai-client-reports.json";
 
-export const metadata = { title: data.title, description: data.subtitle };
+import { pageMetadata } from "@/lib/identity";
+
+export const metadata = pageMetadata(
+  "ai-client-reports",
+  data.title,
+  data.subtitle,
+);
 
 export default function ProjectLayout({
   children,

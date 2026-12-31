@@ -1,6 +1,12 @@
 import data from "./braian-portfolio.json";
 
-export const metadata = { title: data.title, description: data.subtitle };
+import { pageMetadata } from "@/lib/identity";
+
+export const metadata = pageMetadata(
+  "braian-portfolio",
+  data.title,
+  data.subtitle,
+);
 
 export default function ProjectLayout({
   children,
