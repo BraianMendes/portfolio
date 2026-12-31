@@ -6,6 +6,12 @@ export type ProjectListItem = {
   howItWorks: string[];
   tools: string[];
   limitations: string[];
+  card?: {
+    summary: string;
+    image: string;
+    alt: string;
+    highlights: string[];
+  };
   image: string; // path under public
   tags: string[];
   slug: string;
