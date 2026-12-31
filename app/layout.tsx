@@ -8,6 +8,7 @@ import { Providers } from "./providers";
 import { siteConfig } from "@/config";
 import { fontSans } from "@/config/fonts";
 import { Navbar } from "@/components/navbar";
+import { RefinedBackground } from "@/components/geometry/RefinedBackground";
 import { Footer } from "@/components/footer";
 
 export const metadata: Metadata = {
@@ -39,10 +40,7 @@ export default function RootLayout({
           fontSans.variable,
         )}
       >
-        <div
-          aria-hidden="true"
-          className="fixed inset-0 z-0 bg-hexagon-pattern pointer-events-none"
-        />
+        <RefinedBackground />
 
         <Providers themeProps={{ attribute: "class", defaultTheme: "dark" }}>
           <div className="relative z-10 flex flex-col h-screen">

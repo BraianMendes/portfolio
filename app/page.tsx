@@ -11,11 +11,14 @@ export default function Home() {
   return (
     <section className="relative min-h-[80svh] py-8 flex flex-col items-center justify-center text-center px-4">
       <h1 className={title()}>
-        Hi, I’m <span className="text-primary">Braian Mendes</span>
+        Hi, I’m{" "}
+        <span className="text-primary max-sm:block max-sm:text-[clamp(1.625rem,8vw,2.3rem)]">
+          Braian Mendes
+        </span>
       </h1>
 
-      <p className={subtitle({ class: "mt-4 max-w-lg" })}>
-        Software Engineer crafting AI-powered solutions.
+      <p className={subtitle({ class: "mt-4 max-w-xl text-balance" })}>
+        Senior Software Engineer specializing in distributed systems and AI.
       </p>
 
       <div className="mt-8 flex flex-wrap justify-center gap-4">
