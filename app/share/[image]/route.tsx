@@ -10,8 +10,9 @@ export function generateStaticParams() {
   return covers.map(({ id }) => ({ image: `${id}.png` }));
 }
 
+// Each cover takes a still from the site's lattice. Keep light off the text.
 function Pattern({ id }: { id: string }) {
-  const grid = lattice(1200, 630, 86);
+  const grid = lattice(cardSize.width, cardSize.height, 86);
   const seed = Array.from(id).reduce(
     (value, char) => (Math.imul(value, 31) + char.charCodeAt(0)) >>> 0,
     0,
@@ -19,28 +20,63 @@ function Pattern({ id }: { id: string }) {
 
   return (
     <svg height="630" viewBox="0 0 1200 630" width="1200">
-      <path d={grid.path} fill="none" stroke="#1c3e60" strokeWidth="1" />
-      {circuits(grid, seed).map(({ points }, index) => {
-        const last = points[points.length - 1];
-        const d = points.map(({ x, y }) => `${x} ${y}`).join("L");
-
-        return (
-          <g key={index}>
-            <path d={`M${d}`} fill="none" stroke="#227dd7" strokeWidth="2" />
-            {points.map(({ x, y }, i) => (
-              <circle key={i} cx={x} cy={y} fill="#54b4ff" r={3} />
-            ))}
+      <defs>
+        <linearGradient id="glass" x1="0%" x2="100%" y1="0%" y2="95%">
+          <stop offset="0%" stopColor="#229bff" stopOpacity=".7" />
+          <stop offset="64%" stopColor="#006bef" stopOpacity=".14" />
+          <stop offset="100%" stopColor="#58ccff" stopOpacity=".51" />
+        </linearGradient>
+      </defs>
+      <path d={grid.path} fill="none" stroke="#173652" strokeWidth="1" />
+      {circuits(grid, seed).map(({ points }, index) => (
+        <path
+          key={index}
+          d={`M${points.map(({ x, y }) => `${x} ${y}`).join("L")}`}
+          fill="none"
+          stroke="#286db1"
+          strokeWidth="1.4"
+        />
+      ))}
+      <path
+        d="M955 100V550 M752 225v181 M1158 225v181"
+        stroke="#389bff"
+        strokeDasharray="4 7"
+        strokeWidth="1.6"
+      />
+      {[400, 316, 232].map((y, index) => (
+        <g key={y} transform={`translate(955,${y})`}>
+          <path
+            d="M-202 0L0 -116L202 0L0 116Z"
+            fill="#031831"
+            fillOpacity=".76"
+          />
+          <path
+            d="M-202 0L0 -116L202 0L0 116Z"
+            fill="url(#glass)"
+            stroke={index === 2 ? "#68c7ff" : "#228eff"}
+            strokeWidth="2.5"
+          />
+          <path
+            d="M-101 -58L101 58 M101 -58L-101 58 M-101 58H101 M-101 -58H101"
+            fill="none"
+            opacity=".55"
+            stroke="#69bdff"
+            strokeWidth="1.5"
+          />
+          {[-202, 0, 202].map((x) => (
             <circle
-              cx={last.x}
-              cy={last.y}
-              fill="#238bff"
-              opacity=".15"
-              r={17}
+              key={x}
+              cx={x}
+              cy={x === 0 ? 116 : 0}
+              fill="#b4ecff"
+              r={5}
             />
-            <circle cx={last.x} cy={last.y} fill="#91dbff" r={5} />
-          </g>
-        );
-      })}
+          ))}
+        </g>
+      ))}
+      <circle cx="955" cy="232" fill="#36aeff" opacity=".19" r="24" />
+      <circle cx="955" cy="232" fill="#77d6ff" opacity=".65" r="12" />
+      <circle cx="955" cy="232" fill="white" r="6" />
     </svg>
   );
 }
@@ -77,11 +113,11 @@ export async function GET(
             alignItems: "flex-start",
             justifyContent: "space-between",
             backgroundImage:
-              "linear-gradient(90deg, #030609 0%, #030609 43%, rgba(3,6,9,0.9) 57%, rgba(3,6,9,0) 94%)",
-            padding: "62px 74px",
+              "linear-gradient(90deg, #030609 0%, #030609 43%, rgba(3,6,9,0.9) 53%, rgba(3,6,9,0) 70%)",
+            padding: "60px 68px",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", fontSize: 28 }}>
+          <div style={{ display: "flex", alignItems: "center", fontSize: 32 }}>
             <svg height="56" viewBox="0 0 40 40" width="56">
               <rect fill="#10151d" height="40" rx="9" width="40" />
               <path
@@ -103,10 +139,10 @@ export async function GET(
               {origin.hostname.replace("www.", "")}
             </span>
           </div>
-          <div style={{ display: "flex", flexDirection: "column", width: 790 }}>
+          <div style={{ display: "flex", flexDirection: "column", width: 700 }}>
             <div
               style={{
-                fontSize: title.length > 21 ? 68 : 86,
+                fontSize: title.length > 26 ? 61 : title.length > 16 ? 72 : 88,
                 letterSpacing: -3,
                 lineHeight: 1.06,
                 fontWeight: 700,
@@ -114,7 +150,13 @@ export async function GET(
             >
               {title}
             </div>
-            <div style={{ fontSize: 36, color: "#55abff", marginTop: 24 }}>
+            <div
+              style={{
+                fontSize: caption.length > 32 ? 32 : 35,
+                color: "#55abff",
+                marginTop: 24,
+              }}
+            >
               {caption}
             </div>
           </div>
@@ -122,7 +164,7 @@ export async function GET(
             style={{
               display: "flex",
               alignItems: "center",
-              fontSize: 26,
+              fontSize: 30,
               color: "#b4c2d4",
             }}
           >
@@ -139,6 +181,12 @@ export async function GET(
         </div>
       </div>
     ),
-    cardSize,
+    {
+      ...cardSize,
+      headers: {
+        "Cache-Control":
+          "public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400",
+      },
+    },
   );
 }
