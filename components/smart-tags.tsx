@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import clsx from "clsx";
+
+import styles from "./projects/project.module.css";
 
 interface SmartTagsProps {
   tags: string[];
   tools: string[];
+  highlights?: string[];
   maxVisibleTags?: number;
   className?: string;
 }
@@ -22,7 +23,6 @@ const tagHierarchy = {
       "TypeScript",
       "Node.js",
     ],
-    colors: "bg-blue-500/20 text-blue-300 border-blue-500/40",
     size: "text-sm font-semibold",
   },
   conceptual: {
@@ -35,7 +35,6 @@ const tagHierarchy = {
       "Vector Search",
       "UI/UX",
     ],
-    colors: "bg-purple-500/20 text-purple-300 border-purple-500/40",
     size: "text-sm font-medium",
   },
   secondary: {
@@ -48,7 +47,6 @@ const tagHierarchy = {
       "LLaMA",
       "Tesseract.js",
     ],
-    colors: "bg-green-500/20 text-green-300 border-green-500/40",
     size: "text-xs font-medium",
   },
   technical: {
@@ -59,7 +57,6 @@ const tagHierarchy = {
       "Custom RAG System",
       "Compromise",
     ],
-    colors: "bg-amber-500/20 text-amber-300 border-amber-500/40",
     size: "text-xs",
   },
 };
@@ -101,13 +98,17 @@ function sortTagsByPriority(tags: string[]): string[] {
 export function SmartTags({
   tags,
   tools,
+  highlights = [],
   maxVisibleTags = 3,
   className = "",
 }: SmartTagsProps) {
-  const [isExpanded, setIsExpanded] = useState(false);
-
   const allTags = Array.from(new Set([...tags, ...tools]));
-  const sortedTags = sortTagsByPriority(allTags);
+  // Pin existing labels for display only. Search and filter values stay canonical.
+  const pinned = highlights.filter((tag) => allTags.includes(tag));
+  const sortedTags = [
+    ...pinned,
+    ...sortTagsByPriority(allTags.filter((tag) => !pinned.includes(tag))),
+  ];
 
   const visibleTags = sortedTags.slice(0, maxVisibleTags);
   const hiddenTags = sortedTags.slice(maxVisibleTags);
@@ -115,92 +116,29 @@ export function SmartTags({
 
   return (
     <div
-      className={clsx("relative", className)}
-      onMouseEnter={() => setIsExpanded(true)}
-      onMouseLeave={() => setIsExpanded(false)}
+      className={clsx(
+        "group/tags relative flex flex-wrap items-center gap-1",
+        hasMoreTags && visibleTags.length === 3 && styles.fourTags,
+        className,
+      )}
     >
-      <div className="min-h-[3.5rem] relative overflow-hidden">
-        <div className="flex flex-wrap gap-2 items-start">
-          {visibleTags.map((tag, index) => {
-            const category = getTagCategory(tag);
-            const config = tagHierarchy[category];
-
-            return (
-              <motion.span
-                key={`visible-${tag}`}
-                animate={{ opacity: 1, scale: 1 }}
-                className={clsx(
-                  "px-2 py-1 rounded-md border transition-all duration-300",
-                  "hover:scale-105 cursor-default",
-                  "group-hover:shadow-lg group-hover:brightness-110",
-                  config.colors,
-                  config.size,
-                )}
-                initial={{ opacity: 0, scale: 0.8 }}
-                title={tag}
-                transition={{ delay: index * 0.05 }}
-              >
-                {tag}
-              </motion.span>
-            );
-          })}
-
-          {hasMoreTags && !isExpanded && (
-            <motion.div
-              animate={{ opacity: 1 }}
-              className="px-2 py-1 rounded-md border border-neutral-600 bg-neutral-800/50 text-neutral-400 text-xs font-medium cursor-pointer hover:bg-neutral-700/50 transition-all duration-300 group-hover:bg-neutral-700/70 group-hover:text-neutral-300 group-hover:border-neutral-500"
-              initial={{ opacity: 0 }}
-              title={`+${hiddenTags.length} more tags`}
-            >
-              +{hiddenTags.length}
-            </motion.div>
-          )}
-        </div>
-
-        <AnimatePresence>
-          {isExpanded && hasMoreTags && (
-            <motion.div
-              animate={{ opacity: 1, y: 0, height: "auto" }}
-              className="mt-2 flex flex-wrap gap-2 items-start"
-              exit={{ opacity: 0, y: -10, height: 0 }}
-              initial={{ opacity: 0, y: 10, height: 0 }}
-              transition={{ duration: 0.3, ease: "easeOut" }}
-            >
-              {hiddenTags.map((tag, index) => {
-                const category = getTagCategory(tag);
-                const config = tagHierarchy[category];
-
-                return (
-                  <motion.span
-                    key={`expanded-${tag}`}
-                    animate={{ opacity: 1, scale: 1, y: 0 }}
-                    className={clsx(
-                      "px-2 py-1 rounded-md border transition-all duration-200",
-                      "hover:scale-105 cursor-default",
-                      config.colors,
-                      config.size,
-                      "shadow-lg backdrop-blur-sm",
-                    )}
-                    exit={{ opacity: 0, scale: 0.8, y: -10 }}
-                    initial={{ opacity: 0, scale: 0.8, y: 10 }}
-                    title={tag}
-                    transition={{
-                      delay: index * 0.03,
-                      duration: 0.2,
-                      ease: "easeOut",
-                    }}
-                  >
-                    {tag}
-                  </motion.span>
-                );
-              })}
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
-
-      {hasMoreTags && !isExpanded && (
-        <div className="absolute bottom-0 left-0 right-0 h-2 bg-gradient-to-t from-neutral-900/50 to-transparent pointer-events-none" />
+      {visibleTags.map((tag) => (
+        <TagBadge key={tag} size="xs" tag={tag} />
+      ))}
+      {hasMoreTags && (
+        <>
+          <span
+            className={`${styles.more} rounded-md border border-blue-400/20 bg-blue-500/10 px-1.5 py-0.5 text-xs font-medium tabular-nums text-blue-300`}
+          >
+            +{hiddenTags.length}
+          </span>
+          {/* Reveal additional tags above this row without reflowing the grid. */}
+          <div className="absolute inset-x-0 bottom-full hidden flex-wrap gap-1.5 rounded-xl border border-[#29435e] bg-[#0a111b] p-2.5 shadow-xl group-hover/tags:flex group-focus-visible:flex">
+            {hiddenTags.map((tag) => (
+              <TagBadge key={tag} size="xs" tag={tag} />
+            ))}
+          </div>
+        </>
       )}
     </div>
   );
@@ -208,7 +146,7 @@ export function SmartTags({
 
 export function TagBadge({
   tag,
-  size = "sm",
+  size,
   variant = "auto",
 }: {
   tag: string;
@@ -229,14 +167,12 @@ export function TagBadge({
   return (
     <span
       className={clsx(
-        "rounded-md border transition-all duration-200",
-        "hover:scale-105 cursor-default",
-        config.colors,
-        sizeClasses[size],
+        styles.tag,
+        size ? sizeClasses[size] : ["px-2 py-1", config.size],
       )}
       title={tag}
     >
-      {tag}
+      {tag === "WhatsApp Bot" ? "WhatsApp" : tag}
     </span>
   );
 }

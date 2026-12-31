@@ -1,48 +1,25 @@
 {
   "id": "ai-client-reports",
   "title": "AI Client Reports",
-  "subtitle": "Generate business reports from uploaded documents via WhatsApp or the web",
-  "tags": [
-    "AI",
-    "WhatsApp Bot",
-    "RAG",
-    "Business Intelligence",
-    "Vector Search",
-    "Document Processing"
-  ],
+  "subtitle": "Ask a question in WhatsApp or a browser and get a PDF report based on your documents.",
+  "tags": ["RAG", "WhatsApp Bot", "Vector Search"],
   "coverImage": "/projects/ai-client-reports.webp",
   "githubUrl": "https://github.com/BraianMendes/ai-client-reports",
-  "description": "A WhatsApp bot that generates business reports using AI, with a web interface to visualize and manage reports. Enhanced with RAG (Retrieval-Augmented Generation) for knowledge-based responses using uploaded documents. Features both WhatsApp integration and a complete web dashboard.",
-  "overview": "I built a reporting tool that lets people ask questions about companies in WhatsApp or a browser. The tool can use uploaded documents as context and export the resulting analysis to PDF.",
-  "howItWorks": [
-    "Upload supporting documents in PDF, DOCX, TXT, Markdown, HTML, or JSON format.",
-    "Ask a question about a company in WhatsApp or the web dashboard.",
-    "The service retrieves passages related to the question and adds them to the prompt.",
-    "Review the generated report and download it as a PDF."
+  "flow": ["Documents", "Retrieval", "LLM", "PDF"],
+  "retrieval": "I split uploaded documents into passages and index their embeddings. When someone asks a question, the service retrieves up to three matching passages and adds them to the prompt sent to the model through Groq. The user can review the answer before exporting it.",
+  "decisions": [
+    {
+      "title": "A local index for one server",
+      "detail": "The service saves the vector index in local JSON files. That keeps a single server independent of a separate database. On persistent storage it can reload the index after a restart. On temporary storage a restart can erase it, and separate instances can return different results."
+    },
+    {
+      "title": "Two ways to export",
+      "detail": "The WhatsApp bot uses PDFKit on the server, so users can receive a file without opening a browser. The web dashboard uses jsPDF to export the report directly in the browser."
+    },
+    {
+      "title": "Current limits",
+      "detail": "Uploads are limited to 10 MB per file. The bot supports one connected WhatsApp number at a time and relies on an active WhatsApp Web session."
+    }
   ],
-  "ragHighlights": "The service splits uploaded documents into passages and indexes their vector embeddings. For each question, it retrieves relevant passages and includes them in the prompt sent to the language model.",
-  "architecture": [
-    "Interface: Next.js, React, TypeScript, Tailwind CSS, and HeroUI.",
-    "Messaging: An Express server connects to WhatsApp Web through Baileys.",
-    "Retrieval: The service indexes documents and retrieves passages by semantic similarity.",
-    "Generation: The backend sends the question and retrieved text to a language model through Groq.",
-    "Export: PDFKit generates PDFs on the server, and jsPDF handles browser exports."
-  ],
-  "features": [
-    "Start a report in WhatsApp or the web dashboard.",
-    "Use your documents as context for questions about a company.",
-    "Review earlier reports and download them as PDFs.",
-    "Work in English or Portuguese."
-  ],
-  "limitations": [
-    "The vector index is stored on the local filesystem. Deployments with ephemeral storage can lose it when the server restarts.",
-    "Only one WhatsApp number can be connected at a time.",
-    "Report generation depends on access to Groq. The bot also requires a WhatsApp Web connection.",
-    "Each uploaded file is limited to 10 MB."
-  ],
-  "technicalHighlights": [
-    "Semantic search over uploaded documents.",
-    "WhatsApp Web messaging through Baileys.",
-    "Separate PDF export paths for the browser and server."
-  ]
+  "nextStep": "For multiple instances, I would move the index to a shared, persistent vector store so every instance can retrieve the same passages after a redeploy."
 }

@@ -10,13 +10,20 @@ import { fontSans } from "@/config/fonts";
 import { Navbar } from "@/components/navbar";
 import { RefinedBackground } from "@/components/geometry/RefinedBackground";
 import { Footer } from "@/components/footer";
+import { author, origin, sharePages } from "@/lib/identity";
 
 export const metadata: Metadata = {
+  applicationName: author,
+  creator: author,
+  authors: [{ name: author, url: origin }],
+  verification: process.env.GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.GOOGLE_SITE_VERIFICATION }
+    : undefined,
+  metadataBase: origin,
   title: {
     default: siteConfig.name,
-    template: `%s | Braian Mendes`,
+    template: `%s | ${author}`,
   },
-  description: siteConfig.description,
 };
 
 export const viewport: Viewport = {
@@ -36,15 +43,15 @@ export default function RootLayout({
       <head />
       <body
         className={clsx(
-          "relative min-h-screen bg-background font-sans antialiased",
+          "relative bg-background font-sans antialiased",
           fontSans.variable,
         )}
       >
         <RefinedBackground />
 
         <Providers themeProps={{ attribute: "class", defaultTheme: "dark" }}>
-          <div className="relative z-10 flex flex-col h-screen">
-            <Navbar />
+          <div className="site-shell relative z-10 flex flex-col">
+            <Navbar pages={sharePages} />
             <main className="container mx-auto max-w-7xl px-6 flex-grow">
               {children}
             </main>

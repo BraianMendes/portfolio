@@ -50,3 +50,109 @@
     display: none;
   }
 }
+
+/* Let the header and footer take their natural height, including on mobile. */
+.site-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.site-shell:has(> main > .home-hero) {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+}
+
+.site-shell > main:has(> .home-hero) {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  /* Only the center can scroll when zoom or the keyboard leaves too little room. */
+  overflow: auto;
+}
+
+.home-hero {
+  flex: none;
+  margin-block: auto;
+  padding-block: clamp(0.5rem, 3dvh, 2rem);
+}
+
+.site-shell:has(> main > .home-hero) > footer {
+  margin-top: 0;
+  flex-shrink: 0;
+  padding-inline: 0.5rem;
+  text-align: center;
+}
+
+.home-greeting {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-size: clamp(1.125rem, 2vw, 1.375rem);
+  letter-spacing: -0.02em;
+  color: hsl(var(--heroui-default-600));
+}
+
+.home-name {
+  display: block;
+  font-weight: 650;
+  font-size: clamp(1.85rem, 10vw, 4.125rem);
+  letter-spacing: -0.05em;
+}
+
+@media (max-width: 639px) {
+  .home-actions a {
+    height: 2.875rem;
+    padding-inline: clamp(0.625rem, 4vw, 1.125rem);
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 349px) {
+  .site-shell > main:has(> .home-hero) {
+    padding-inline: 0.5rem;
+  }
+
+  .home-actions {
+    gap: 0.5rem;
+  }
+
+  .home-actions a {
+    padding-inline: 0.625rem;
+  }
+}
+
+@media (max-height: 480px) {
+  .site-shell:has(> main > .home-hero) > footer {
+    padding-block: 0.5rem;
+  }
+
+  .home-greeting {
+    margin-bottom: 0.25rem;
+    font-size: 1rem;
+  }
+
+  .home-name {
+    font-size: clamp(1.8rem, 6vw, 2.5rem);
+  }
+
+  .home-hero p {
+    margin-top: 0.5rem;
+    font-size: 1rem;
+  }
+
+  .home-hero p span {
+    margin-top: 0;
+    font-size: 0.9375rem;
+  }
+
+  .home-actions {
+    margin-top: 0.875rem;
+    gap: 0.5rem;
+  }
+
+  .home-actions a {
+    height: 2.75rem;
+    padding-inline: 0.75rem;
+    font-size: 0.875rem;
+  }
+}

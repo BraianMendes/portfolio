@@ -1,15 +1,15 @@
 "use client";
 
 import { useState, useMemo, Fragment } from "react";
-import { Card, CardBody, CardFooter, Image, Input } from "@heroui/react";
+import { Card, CardBody, CardFooter, Image } from "@heroui/react";
 import { Transition, Dialog } from "@headlessui/react";
-import clsx from "clsx";
 
 import certificationsData from "./certifications.json";
 
 import { X } from "@/components/icons";
+import { CollectionTopics } from "@/components/CollectionTopics";
 import { title } from "@/components/primitives";
-import { MultiSelectPopover } from "@/components/filters";
+import { CollectionFilters, MultiSelectPopover } from "@/components/filters";
 import { useToggleList } from "@/hooks/useToggleList";
 import { useSearchQuery } from "@/hooks/useSearchQuery";
 import { certificationsTechFilters as techFilters } from "@/config";
@@ -101,13 +101,15 @@ export default function CertificationsPage() {
     <div className="px-4 sm:px-8 py-6 max-w-[1440px] mx-auto">
       <h1 className={title()}>Certifications</h1>
 
-      <div className="flex flex-wrap gap-4 mt-8 items-center">
-        <Input
-          className="max-w-xs rounded-xl bg-neutral-900 border border-neutral-700 text-sm focus:ring-primary-500"
-          placeholder="Search by title, area, institution..."
-          value={searchText}
-          onChange={onSearchChange}
-        />
+      <CollectionFilters
+        filters={techFilters}
+        label="Technologies:"
+        placeholder="Search by title, area, institution..."
+        query={searchText}
+        selected={selectedLanguages}
+        onSearch={onSearchChange}
+        onToggle={toggleLanguageFilter}
+      >
         <MultiSelectPopover
           allLabel={getFilterLabel("allAreas")}
           items={allTags}
@@ -129,36 +131,9 @@ export default function CertificationsPage() {
           selected={selectedIssuers}
           setSelected={setSelectedIssuers}
         />
-      </div>
+      </CollectionFilters>
 
-      <div className="flex flex-wrap gap-3 mt-6 items-center">
-        <span className="text-sm font-medium text-neutral-300 mr-2">
-          Technologies:
-        </span>
-        {techFilters.map((filter) => {
-          const Icon = filter.icon;
-          const isSelected = selectedLanguages.includes(filter.name);
-
-          return (
-            <button
-              key={filter.name}
-              className={clsx(
-                "flex items-center gap-2 px-3 py-2 rounded-lg border transition-all duration-200",
-                isSelected
-                  ? "bg-primary-500/20 border-primary-500 text-primary-300"
-                  : "bg-neutral-800/50 border-neutral-700 text-neutral-300 hover:bg-neutral-700/70 hover:border-neutral-600",
-              )}
-              title={`Filter by ${filter.name}`}
-              onClick={() => toggleLanguageFilter(filter.name)}
-            >
-              <Icon size={16} />
-              <span className="text-sm font-medium">{filter.name}</span>
-            </button>
-          );
-        })}
-      </div>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-7 mt-10">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-7 mt-6 sm:mt-10">
         {filtered.length === 0 && (
           <div className="col-span-full text-center text-neutral-400 text-lg py-12">
             No certificates found.
@@ -168,13 +143,13 @@ export default function CertificationsPage() {
           <Card
             key={cert.id}
             isHoverable
-            className="relative flex flex-col cursor-pointer min-h-[340px] bg-neutral-900 border border-neutral-800 shadow-lg transition duration-150 ease-out hover:shadow-xl focus:shadow-xl active:shadow-lg"
+            className="relative flex flex-col cursor-pointer bg-neutral-900 border border-neutral-800 shadow-lg transition duration-150 ease-out hover:shadow-xl focus:shadow-xl active:shadow-lg"
           >
-            <CardBody className="static p-0 flex flex-col">
+            <CardBody className="static flex-none overflow-visible p-0 flex flex-col">
               <button
                 aria-haspopup="dialog"
                 aria-label={`View certificate ${cert.title} in detail`}
-                className="relative z-10 w-full h-[140px] bg-neutral-800 flex items-center justify-center rounded-t-2xl overflow-hidden group relative cursor-zoom-in"
+                className="relative z-10 w-full h-[140px] bg-neutral-800 flex items-center justify-center rounded-t-2xl overflow-hidden group cursor-zoom-in"
                 style={{ minHeight: 140, maxHeight: 180 }}
                 type="button"
                 onClick={() => openModal(cert, "image")}
@@ -188,46 +163,32 @@ export default function CertificationsPage() {
                   width={240}
                 />
               </button>
-              <h3 className="font-bold mt-4 mb-1 text-white leading-snug text-base px-4 self-start text-center">
+              <h3 className="font-bold mt-4 mb-1 text-white leading-snug text-base px-4 self-start text-left">
                 <button
                   aria-haspopup="dialog"
-                  className="after:absolute after:inset-0 focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-primary"
+                  className="text-left after:absolute after:inset-0 focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-primary"
                   type="button"
                   onClick={() => openModal(cert, "card")}
                 >
                   {cert.title}
                 </button>
               </h3>
+              <div className="text-xs text-neutral-400 px-4">{cert.issuer}</div>
             </CardBody>
 
-            <CardFooter className="flex flex-col items-start pt-0 pb-4 px-4 w-full">
-              <div className="text-xs text-neutral-400 mb-1">{cert.issuer}</div>
-              <div className="flex flex-wrap gap-x-3 gap-y-1 mt-2 items-center">
-                {cert.tags.map((t, idx) => (
-                  <span
-                    key={t}
-                    className={
-                      idx === 0
-                        ? "text-sm font-semibold text-primary-300"
-                        : "text-sm text-primary-300"
-                    }
-                    title={t}
-                  >
-                    {t}
-                  </span>
-                ))}
-                <span className="text-xs text-neutral-400 ml-2">
-                  {new Date(cert.date + "T00:00:00Z").toLocaleDateString(
-                    "en-US",
-                    {
-                      year: "numeric",
-                      month: "short",
-                      day: "2-digit",
-                      timeZone: "UTC",
-                    },
-                  )}
-                </span>
-              </div>
+            <CardFooter className="mt-auto flex w-full flex-col items-start gap-2 p-4">
+              <CollectionTopics topics={cert.tags} />
+              <time className="text-xs text-neutral-400" dateTime={cert.date}>
+                {new Date(cert.date + "T00:00:00Z").toLocaleDateString(
+                  "en-US",
+                  {
+                    year: "numeric",
+                    month: "short",
+                    day: "2-digit",
+                    timeZone: "UTC",
+                  },
+                )}
+              </time>
             </CardFooter>
           </Card>
         ))}
@@ -288,20 +249,8 @@ export default function CertificationsPage() {
                   <div className="text-sm text-neutral-400 mb-2">
                     {modalCert.issuer}
                   </div>
-                  <div className="flex flex-wrap gap-x-3 gap-y-1 mb-2 items-center">
-                    {modalCert.tags.map((t, idx) => (
-                      <span
-                        key={t}
-                        className={
-                          idx === 0
-                            ? "text-sm font-semibold text-primary-300"
-                            : "text-sm text-primary-300"
-                        }
-                        title={t}
-                      >
-                        {t}
-                      </span>
-                    ))}
+                  <div className="mb-2">
+                    <CollectionTopics topics={modalCert.tags} />
                   </div>
                   <div className="text-xs text-neutral-400">
                     {new Date(modalCert.date + "T00:00:00Z").toLocaleDateString(
