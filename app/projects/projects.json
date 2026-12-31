@@ -28,6 +28,12 @@
       "Performance drops with many simultaneous users.",
       "Requires stable internet connection for AI and WhatsApp Web."
     ],
+    "card": {
+      "summary": "Turn documents into PDF reports via WhatsApp or the web.",
+      "image": "/projects/report-sample.webp",
+      "alt": "Sample support report with PDF and Markdown export options.",
+      "highlights": ["RAG", "WhatsApp Bot", "Node.js"]
+    },
     "image": "/projects/ai-client-reports.webp",
     "tags": [
       "AI",
@@ -66,6 +72,12 @@
       "Local, limited database (not comprehensive).",
       "Not for real or production use."
     ],
+    "card": {
+      "summary": "A prototype that reads drug names and quantities from images.",
+      "image": "/projects/prescription-sample.webp",
+      "alt": "Fictional prescription beside the name and quantity extracted from it.",
+      "highlights": ["OCR", "NLP", "TypeScript"]
+    },
     "image": "/projects/prescription-reader.webp",
     "tags": ["AI", "Healthcare", "OCR", "NLP"],
     "slug": "ai-medical-prescription-reader",
@@ -93,6 +105,12 @@
     "limitations": [
       "Updating the collections requires editing JSON files and redeploying the site."
     ],
+    "card": {
+      "summary": "Explore projects, certifications and books with shareable filters.",
+      "image": "/projects/portfolio-card.webp",
+      "alt": "Portfolio home page with the Browse My Projects button.",
+      "highlights": ["Next.js", "TypeScript", "React"]
+    },
     "image": "/projects/portfolio.webp",
     "tags": ["Portfolio", "Web Development", "Frontend"],
     "slug": "braian-portfolio",

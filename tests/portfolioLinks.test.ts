@@ -55,3 +55,20 @@ describe("Portfolio links", () => {
     expect(new Set(links).size).toBe(links.length);
   });
 });
+
+describe("Project card previews", () => {
+  it.each(projects)(
+    "keeps the $slug card self-contained without changing filter labels",
+    ({ card, tags, tools }) => {
+      expect(card.image).toMatch(/^\/projects\//);
+      expect(existsSync(join("public", card.image))).toBe(true);
+      expect(card.alt.trim()).not.toBe("");
+      expect(card.summary.trim()).not.toBe("");
+      expect(card.summary).not.toMatch(/(\.\.\.|…)$/);
+      expect(new Set(card.highlights).size).toBe(3);
+      for (const label of card.highlights) {
+        expect([...tags, ...tools]).toContain(label);
+      }
+    },
+  );
+});

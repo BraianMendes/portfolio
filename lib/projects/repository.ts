@@ -11,6 +11,14 @@ const projectListItemSchema = z.object({
   howItWorks: z.array(z.string()),
   tools: z.array(z.string()),
   limitations: z.array(z.string()),
+  card: z
+    .object({
+      summary: z.string().min(1),
+      image: z.string().min(1),
+      alt: z.string().min(1),
+      highlights: z.array(z.string()).length(3),
+    })
+    .optional(),
   image: z.string(),
   tags: z.array(z.string()),
   slug: z.string(),

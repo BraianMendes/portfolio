@@ -5,6 +5,7 @@ import clsx from "clsx";
 interface SmartTagsProps {
   tags: string[];
   tools: string[];
+  highlights?: string[];
   maxVisibleTags?: number;
   className?: string;
 }
@@ -99,11 +100,17 @@ function sortTagsByPriority(tags: string[]): string[] {
 export function SmartTags({
   tags,
   tools,
+  highlights = [],
   maxVisibleTags = 3,
   className = "",
 }: SmartTagsProps) {
   const allTags = Array.from(new Set([...tags, ...tools]));
-  const sortedTags = sortTagsByPriority(allTags);
+  // Pin existing labels for display only. Search and filter values stay canonical.
+  const pinned = highlights.filter((tag) => allTags.includes(tag));
+  const sortedTags = [
+    ...pinned,
+    ...sortTagsByPriority(allTags.filter((tag) => !pinned.includes(tag))),
+  ];
 
   const visibleTags = sortedTags.slice(0, maxVisibleTags);
   const hiddenTags = sortedTags.slice(maxVisibleTags);
@@ -112,16 +119,16 @@ export function SmartTags({
   return (
     <div
       className={clsx(
-        "group/tags relative flex flex-wrap items-start gap-2",
+        "group/tags relative flex flex-wrap items-center gap-1",
         className,
       )}
     >
       {visibleTags.map((tag) => (
-        <TagBadge key={tag} tag={tag} />
+        <TagBadge key={tag} size="xs" tag={tag} />
       ))}
       {hasMoreTags && (
         <>
-          <span className="rounded-md border border-neutral-600 bg-neutral-800/50 px-2 py-1 text-xs font-medium text-neutral-300">
+          <span className="rounded-md border border-neutral-600 bg-neutral-800/50 px-1.5 py-0.5 text-xs font-medium text-neutral-300">
             +{hiddenTags.length}
           </span>
           {/* Reveal additional tags above this row without reflowing the grid. */}
@@ -165,7 +172,7 @@ export function TagBadge({
       )}
       title={tag}
     >
-      {tag}
+      {tag === "WhatsApp Bot" ? "WhatsApp" : tag}
     </span>
   );
 }
