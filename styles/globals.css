@@ -2,50 +2,51 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer utilities {
-  .bg-hexagon-pattern {
-    background-color: #000;
+/* Make the center quiet while the mesh stays visible near the edges. */
+.geometry {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 48% 66% at 1% 29%, #0a407e99, transparent),
+    radial-gradient(ellipse 43% 60% at 99% 73%, #063368aa, transparent);
+  mask-image: radial-gradient(
+    ellipse 57% 62%,
+    transparent 14%,
+    #0003 43%,
+    #000 99%
+  );
+  transition: opacity 650ms ease;
+}
 
-    background-image:
-      repeating-linear-gradient(
-        60deg,
-        rgba(255, 255, 255, 0.04) 0,
-        rgba(255, 255, 255, 0.04) 1px,
-        transparent 1px,
-        transparent 29px
-      ),
-      repeating-linear-gradient(
-        -60deg,
-        rgba(255, 255, 255, 0.04) 0,
-        rgba(255, 255, 255, 0.04) 1px,
-        transparent 1px,
-        transparent 29px
-      ),
-      repeating-linear-gradient(
-        0deg,
-        rgba(255, 255, 255, 0.04) 0,
-        rgba(255, 255, 255, 0.04) 1px,
-        transparent 1px,
-        transparent 17.32px
-      );
+.geometry canvas,
+.geometry::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
 
-    background-size: 50px 86.6px;
+/* CSS-only mesh for first paint, disabled JS and unavailable canvas contexts. */
+.geometry:not([data-ready])::before {
+  content: "";
+  background-image:
+    linear-gradient(60deg, transparent 49%, #7795b938 50%, transparent 51%),
+    linear-gradient(-60deg, transparent 49%, #7795b938 50%, transparent 51%),
+    linear-gradient(0deg, #7795b92b 1px, transparent 1px);
+  background-size: 54px 46.765px;
+}
 
-    background-position:
-      0 0,
-      0 0,
-      25px 43.3px;
-
-    pointer-events: none;
-    opacity: 0.3;
+@media (prefers-reduced-motion: reduce) {
+  .geometry {
+    transition: none;
   }
+}
 
-  @keyframes hexagon-pan {
-    to {
-      background-position:
-        25px 43.3px,
-        -25px 43.3px,
-        50px 86.6px;
-    }
+@media print, (forced-colors: active) {
+  .geometry {
+    display: none;
   }
 }
