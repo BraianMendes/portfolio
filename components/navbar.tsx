@@ -3,6 +3,7 @@
 import type { SharePage } from "@/lib/sharing";
 
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import {
   Navbar as HeroUINavbar,
@@ -16,7 +17,6 @@ import {
 import { Button } from "@heroui/button";
 import { Link } from "@heroui/link";
 import NextLink from "next/link";
-import clsx from "clsx";
 
 import { ShareButton } from "@/components/SharePage";
 import { Github } from "@/components/icons";
@@ -24,7 +24,13 @@ import { siteConfig } from "@/config";
 
 const { navItems } = siteConfig;
 
+function currentPage(pathname: string, href: string) {
+  if (pathname === href) return "page";
+  if (href !== "/" && pathname.startsWith(href + "/")) return "location";
+}
+
 export const Navbar = ({ pages }: { pages: SharePage[] }) => {
+  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
@@ -51,15 +57,12 @@ export const Navbar = ({ pages }: { pages: SharePage[] }) => {
             </span>
           </NextLink>
         </NavbarBrand>
-        <ul className="hidden lg:flex gap-2 justify-start ml-2">
+        <ul className="hidden lg:flex gap-6 justify-start ml-6">
           {navItems.map((item) => (
             <NavbarItem key={item.href}>
               <NextLink
-                className={clsx(
-                  "text-sm font-normal",
-                  "data-[active=true]:text-primary data-[active=true]:font-semibold",
-                )}
-                color="foreground"
+                aria-current={currentPage(pathname, item.href)}
+                className="inline-flex min-h-11 items-center text-sm text-default-500 hover:text-foreground aria-[current]:text-foreground aria-[current]:underline decoration-primary-400 decoration-2 underline-offset-8"
                 href={item.href}
               >
                 {item.label}
@@ -70,17 +73,19 @@ export const Navbar = ({ pages }: { pages: SharePage[] }) => {
       </NavbarContent>
 
       <NavbarContent className="gap-1 sm:gap-3" justify="end">
-        <NavbarItem className="flex items-center">
-          <Link
-            isExternal
-            aria-label="GitHub"
-            className="size-9 justify-center"
-            href={siteConfig.links.github}
-            rel="noopener noreferrer"
-          >
-            <Github className="text-default-500 w-5 h-5" />
-          </Link>
-        </NavbarItem>
+        {pathname !== "/" && (
+          <NavbarItem className="flex items-center">
+            <Link
+              isExternal
+              aria-label="GitHub"
+              className="size-9 justify-center"
+              href={siteConfig.links.github}
+              rel="noopener noreferrer"
+            >
+              <Github className="text-default-500 w-5 h-5" />
+            </Link>
+          </NavbarItem>
+        )}
         <NavbarItem className="flex">
           <ShareButton pages={pages} />
         </NavbarItem>
@@ -88,7 +93,7 @@ export const Navbar = ({ pages }: { pages: SharePage[] }) => {
           <Button
             isExternal
             as={Link}
-            className="text-sm font-normal px-3 py-1 h-8 min-h-0 rounded bg-default-100"
+            className="text-sm font-normal px-3 py-1 h-8 min-h-0 rounded-[10px] border border-default-300 bg-transparent"
             href={siteConfig.links.whatsapp}
             variant="flat"
           >
@@ -100,11 +105,12 @@ export const Navbar = ({ pages }: { pages: SharePage[] }) => {
         </NavbarItem>
       </NavbarContent>
 
-      <NavbarMenu className="gap-2 px-10 pt-2">
+      <NavbarMenu className="gap-1 px-10 pt-2">
         {navItems.map((item) => (
           <NavbarMenuItem key={item.href}>
             <Link
-              className="font-normal"
+              aria-current={currentPage(pathname, item.href)}
+              className="min-h-11 w-full font-normal aria-[current]:underline decoration-primary-400 decoration-2 underline-offset-8"
               color="foreground"
               href={item.href}
               size="md"
