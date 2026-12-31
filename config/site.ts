@@ -1,9 +1,9 @@
 export type SiteConfig = typeof siteConfig;
 
 export const siteConfig = {
-  name: "Braian Mendes | Software Engineer",
+  name: "Braian Mendes | Senior Software Engineer",
   description:
-    "Braian Mendes is a software engineer based in Brazil. Explore his work on distributed systems, AI applications, and coding agent evaluation.",
+    "Braian Mendes is a senior software engineer based in Brazil. Explore his work on distributed systems, AI applications, and coding agent evaluation.",
   navItems: [
     {
       label: "Home",

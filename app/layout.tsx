@@ -10,13 +10,19 @@ import { fontSans } from "@/config/fonts";
 import { Navbar } from "@/components/navbar";
 import { RefinedBackground } from "@/components/geometry/RefinedBackground";
 import { Footer } from "@/components/footer";
+import { author, origin } from "@/lib/identity";
 
 export const metadata: Metadata = {
+  authors: [{ name: author, url: origin }],
+  robots: process.env.VERCEL_ENV === "preview" ? { index: false } : undefined,
+  verification: process.env.GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.GOOGLE_SITE_VERIFICATION }
+    : undefined,
+  metadataBase: origin,
   title: {
     default: siteConfig.name,
-    template: `%s | Braian Mendes`,
+    template: `%s | ${author}`,
   },
-  description: siteConfig.description,
 };
 
 export const viewport: Viewport = {
