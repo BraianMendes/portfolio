@@ -14,7 +14,6 @@ import { author, origin } from "@/lib/identity";
 
 export const metadata: Metadata = {
   authors: [{ name: author, url: origin }],
-  robots: process.env.VERCEL_ENV === "preview" ? { index: false } : undefined,
   verification: process.env.GOOGLE_SITE_VERIFICATION
     ? { google: process.env.GOOGLE_SITE_VERIFICATION }
     : undefined,
@@ -42,14 +41,14 @@ export default function RootLayout({
       <head />
       <body
         className={clsx(
-          "relative min-h-screen bg-background font-sans antialiased",
+          "relative bg-background font-sans antialiased",
           fontSans.variable,
         )}
       >
         <RefinedBackground />
 
         <Providers themeProps={{ attribute: "class", defaultTheme: "dark" }}>
-          <div className="relative z-10 flex flex-col h-screen">
+          <div className="site-shell relative z-10 flex flex-col">
             <Navbar />
             <main className="container mx-auto max-w-7xl px-6 flex-grow">
               {children}

@@ -15,7 +15,7 @@ export const metadata = pageMetadata(
 
 export default function Home() {
   return (
-    <section className="relative min-h-[80svh] py-8 flex flex-col items-center justify-center text-center px-4">
+    <section className="home-hero flex flex-col items-center text-center">
       <WebsiteData />
       <h1 className={title()}>
         Hi, I’m{" "}
@@ -28,7 +28,7 @@ export default function Home() {
         Senior Software Engineer specializing in distributed systems and AI.
       </p>
 
-      <div className="mt-8 flex flex-wrap justify-center gap-4">
+      <div className="home-actions mt-8 flex flex-wrap justify-center gap-4">
         <Link
           className={buttonStyles({
             color: "primary",
