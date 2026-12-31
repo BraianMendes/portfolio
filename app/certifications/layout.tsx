@@ -1,3 +1,5 @@
+import items from "./certifications.json";
+
 import { pageMetadata } from "@/lib/identity";
 
 export const metadata = pageMetadata(
@@ -11,5 +13,17 @@ export default function CertificationsLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  return (
+    <>
+      <noscript>
+        <h1>Certifications</h1>
+        <ul className="mt-8 space-y-4">
+          {items.map((item) => (
+            <li key={item.id}>{item.title}</li>
+          ))}
+        </ul>
+      </noscript>
+      {children}
+    </>
+  );
 }

@@ -63,6 +63,7 @@ export function pageMetadata(
   return {
     title,
     description,
+    alternates: { canonical: url },
     openGraph: {
       type: "website",
       url,

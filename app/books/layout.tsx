@@ -1,3 +1,5 @@
+import items from "./books.json";
+
 import { pageMetadata } from "@/lib/identity";
 
 export const metadata = pageMetadata(
@@ -11,5 +13,19 @@ export default function BooksLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  return (
+    <>
+      <noscript>
+        <h1>Books</h1>
+        <ul className="mt-8 space-y-4">
+          {items.map((item) => (
+            <li key={item.id}>
+              {item.title} — {item.author}
+            </li>
+          ))}
+        </ul>
+      </noscript>
+      {children}
+    </>
+  );
 }

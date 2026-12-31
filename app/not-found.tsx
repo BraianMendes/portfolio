@@ -2,6 +2,7 @@ import Link from "next/link";
 
 export const metadata = {
   title: "Page not found",
+  robots: { index: false },
   description:
     "This page is unavailable. Return home or browse the project list.",
 };
