@@ -25,7 +25,8 @@ export const Navbar = () => {
 
   return (
     <HeroUINavbar
-      className="h-12 py-0"
+      className="py-0"
+      height="3rem"
       isMenuOpen={menuOpen}
       maxWidth="xl"
       position="sticky"
