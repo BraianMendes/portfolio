@@ -171,7 +171,7 @@ export default function BooksPage() {
                   {book.year}
                 </span>
               </div>
-              <div className="text-xs mt-2 text-gray-400">
+              <div className="text-sm mt-2 text-gray-300 leading-relaxed">
                 {book.recommendation}
               </div>
             </CardFooter>

@@ -1,30 +1,31 @@
 {
   "id": "braian-portfolio",
   "title": "Braian Mendes Portfolio",
-  "subtitle": "Modern, accessible, and filterable portfolio built with Next.js, React, and Tailwind CSS",
-  "tags": ["Portfolio", "Web Development", "Frontend"],
-  "coverImage": "/next.svg",
+  "subtitle": "A searchable collection of projects, certifications, and books built with Next.js",
+  "tags": [
+    "Portfolio",
+    "Web Development",
+    "Frontend"
+  ],
+  "coverImage": "/projects/portfolio.webp",
   "githubUrl": "https://github.com/BraianMendes/portfolio",
-  "demoUrl": "",
   "description": "Personal portfolio built with Next.js, React, and Tailwind CSS. Visitors can search and filter projects, certifications, and recommended books.",
-  "overview": "I built this site to share my software projects, certifications, and reading notes. Each project links to its source code and explains how it works.",
+  "overview": "I built this portfolio to share my work and the books I recommend. Each project page explains how the software works and links to its source on GitHub.",
   "howItWorks": [
-    "Visitors can browse and filter projects, certifications, and books.",
-    "Each section provides detailed information and links.",
-    "Responsive and theme-aware UI for all devices."
+    "Project details, certifications, and reading recommendations live in JSON files.",
+    "Next.js generates the project pages at build time.",
+    "The browser filters the collections as visitors search and select criteria."
   ],
   "features": [
-    "Dark/Light Mode: Toggle between themes for comfortable viewing.",
-    "Responsive Design: Fully optimized for desktop and mobile.",
-    "Accessible UI: Built with accessibility best practices.",
-    "Interactive Filtering: Easily find projects, books, or certificates by tags, tools, area, year, or institution.",
-    "Modern Animations: Smooth transitions and UI feedback."
+    "The site opens in dark mode by default.",
+    "Filter certifications by issuer, year, and topic.",
+    "Browse book recommendations by author, subject, or year."
   ],
   "mainSections": [
-    "Projects: Curated list of software projects with filtering and search.",
-    "Certifications: Professional certifications, filterable by area, year, and institution.",
-    "Books: Recommended books with filters and personal notes.",
-    "About: Information about my background and passion for software engineering."
+    "Projects: Source code, implementation details, and limitations.",
+    "Certifications: Course credentials and verification links where available.",
+    "Books: Short recommendations with author, subject, and year.",
+    "About: My background and current engineering interests."
   ],
   "techStack": [
     "Next.js",
@@ -35,7 +36,6 @@
     "next-themes",
     "Framer Motion"
   ],
-  "codeSnippet": "import { ThemeProvider } from 'next-themes';\n\nexport default function App({ Component, pageProps }) {\n  return (\n    <ThemeProvider attribute=\"class\">\n      <Component {...pageProps} />\n    </ThemeProvider>\n  );\n}",
   "limitations": [
     "Updating the collections requires editing JSON files and redeploying the site."
   ]

@@ -285,7 +285,7 @@ export default function CertificationsPage() {
                   <div className="text-xl md:text-2xl font-bold text-white mb-1 text-center">
                     {modalCert.title}
                   </div>
-                  <div className="text-sm text-neutral-500 mb-2">
+                  <div className="text-sm text-neutral-400 mb-2">
                     {modalCert.issuer}
                   </div>
                   <div className="flex flex-wrap gap-x-3 gap-y-1 mb-2 items-center">

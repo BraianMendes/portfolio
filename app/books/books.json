@@ -5,7 +5,7 @@
     "author": "Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides",
     "area": ["Software Engineering", "Design"],
     "year": 2023,
-    "recommendation": "O melhor ponto de partida para arquitetura orientada a objetos.",
+    "recommendation": "My first recommendation for learning object-oriented design.",
     "slug": "design-patterns"
   },
   {
@@ -14,7 +14,7 @@
     "author": "Robert C. Martin",
     "area": ["Programming", "Software Engineering"],
     "year": 2022,
-    "recommendation": "Leitura obrigatória para desenvolvedores de todos os níveis.",
+    "recommendation": "I recommend this book to developers at every level.",
     "slug": "clean-code"
   },
   {
@@ -23,7 +23,7 @@
     "author": "Daniel Kahneman",
     "area": ["Psychology", "Decision Making"],
     "year": 2024,
-    "recommendation": "Explica a mente humana de forma brilhante. Excelente para soft skills.",
+    "recommendation": "An excellent guide to how we think and make decisions.",
     "slug": "thinking-fast-and-slow"
   }
 ]

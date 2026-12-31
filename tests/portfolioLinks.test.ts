@@ -29,6 +29,9 @@ describe("Portfolio links", () => {
       expect(existsSync(join(dir, "page.tsx"))).toBe(true);
       expect(detail.id).toBe(project.id);
       expect(detail.githubUrl).toBe(project.githubUrl);
+      expect(detail.coverImage).toBe(project.image);
+      expect(project.image).toMatch(/^\/projects\//);
+      expect(existsSync(join("public", project.image))).toBe(true);
     },
   );
 

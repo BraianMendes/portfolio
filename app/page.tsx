@@ -9,7 +9,7 @@ import { siteConfig } from "@/config";
 
 export default function Home() {
   return (
-    <section className="relative  h-[80vh]  flex flex-col items-center justify-center text-center px-4">
+    <section className="relative min-h-[80svh] py-8 flex flex-col items-center justify-center text-center px-4">
       <h1 className={title()}>
         Hi, I’m <span className="text-primary">Braian Mendes</span>
       </h1>
