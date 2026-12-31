@@ -1,7 +1,7 @@
 {
   "id": "ai-client-reports",
   "title": "AI Client Reports",
-  "subtitle": "WhatsApp bot with RAG-enhanced AI for generating business reports",
+  "subtitle": "Generate business reports from uploaded documents via WhatsApp or the web",
   "tags": [
     "AI",
     "WhatsApp Bot",
@@ -10,48 +10,39 @@
     "Vector Search",
     "Document Processing"
   ],
-  "coverImage": "/next.svg",
+  "coverImage": "/projects/ai-client-reports.webp",
   "githubUrl": "https://github.com/BraianMendes/ai-client-reports",
-  "demoUrl": "",
   "description": "A WhatsApp bot that generates business reports using AI, with a web interface to visualize and manage reports. Enhanced with RAG (Retrieval-Augmented Generation) for knowledge-based responses using uploaded documents. Features both WhatsApp integration and a complete web dashboard.",
-  "overview": "Combines the convenience of WhatsApp with the power of AI to generate comprehensive business reports. The system uses Groq's LLaMA 3 70B model enhanced with a custom RAG system that allows users to upload their own documents, creating a personalized knowledge base for more accurate and contextual analysis.",
+  "overview": "I built a reporting tool that lets people ask questions about companies in WhatsApp or a browser. The tool can use uploaded documents as context and export the resulting analysis to PDF.",
   "howItWorks": [
-    "WhatsApp Integration: Send 'analyze Tesla' and get a complete report enhanced with your knowledge base.",
-    "Web Interface: Complete dashboard with history, templates, and RAG document management.",
-    "RAG System: Upload documents (PDF, DOCX, TXT, MD, HTML, JSON) to build your own knowledge base.",
-    "Vector Search: Semantic search through your documents for enhanced AI responses.",
-    "PDF Export: Generate and download organized reports as PDF files.",
-    "Context Management: Maintains conversation context across multiple messages."
+    "Upload supporting documents in PDF, DOCX, TXT, Markdown, HTML, or JSON format.",
+    "Ask a question about a company in WhatsApp or the web dashboard.",
+    "The service retrieves passages related to the question and adds them to the prompt.",
+    "Review the generated report and download it as a PDF."
   ],
-  "ragHighlights": "The project's main innovation is the RAG system that processes and indexes uploaded documents, creating vector embeddings for semantic search. This allows the AI to provide responses enriched with specific information from your own knowledge base, making analysis more accurate and personalized.",
+  "ragHighlights": "The service splits uploaded documents into passages and indexes their vector embeddings. For each question, it retrieves relevant passages and includes them in the prompt sent to the language model.",
   "architecture": [
-    "Frontend: Next.js 14 with React 19, TypeScript, TailwindCSS, and HeroUI for modern UI.",
-    "Backend: Express.js server with WhatsApp Web integration via Baileys library.",
-    "AI Layer: Groq API with LLaMA 3 70B model for intelligent text generation.",
-    "RAG System: Custom implementation with document processing and vector embeddings.",
-    "Export: PDFKit for server-side and jsPDF for client-side PDF generation."
+    "Interface: Next.js, React, TypeScript, Tailwind CSS, and HeroUI.",
+    "Messaging: An Express server connects to WhatsApp Web through Baileys.",
+    "Retrieval: The service indexes documents and retrieves passages by semantic similarity.",
+    "Generation: The backend sends the question and retrieved text to a language model through Groq.",
+    "Export: PDFKit generates PDFs on the server, and jsPDF handles browser exports."
   ],
   "features": [
-    "Dual Interface: Both WhatsApp bot and web dashboard for different use cases.",
-    "RAG Enhancement: Upload documents to create a personalized knowledge base.",
-    "Smart Context: AI maintains conversation context and uses uploaded documents.",
-    "PDF Export: Professional reports generated on both client and server side.",
-    "Rate Limiting: Built-in protection to prevent API abuse.",
-    "Multi-language: Support for Portuguese and English.",
-    "Responsive Design: Works perfectly on desktop and mobile devices."
+    "Start a report in WhatsApp or the web dashboard.",
+    "Use your documents as context for questions about a company.",
+    "Review earlier reports and download them as PDFs.",
+    "Work in English or Portuguese."
   ],
   "limitations": [
-    "In-memory storage: Sessions and RAG vectors are lost on server restart.",
-    "Single WhatsApp: Only works with one WhatsApp number at a time.",
-    "Performance: May slow down with many simultaneous users.",
-    "Internet dependent: Requires stable connection for AI and WhatsApp Web.",
-    "File size limits: Maximum 10MB per uploaded document."
+    "The vector index is stored on the local filesystem. Deployments with ephemeral storage can lose it when the server restarts.",
+    "Only one WhatsApp number can be connected at a time.",
+    "Report generation depends on access to Groq. The bot also requires a WhatsApp Web connection.",
+    "Each uploaded file is limited to 10 MB."
   ],
   "technicalHighlights": [
-    "Custom RAG implementation with vector embeddings for semantic search.",
-    "Real-time WhatsApp integration using Baileys library.",
-    "Dual PDF generation system for different environments.",
-    "Smart document processing supporting multiple file formats.",
-    "Context-aware AI responses enriched with user's knowledge base."
+    "Semantic search over uploaded documents.",
+    "WhatsApp Web messaging through Baileys.",
+    "Separate PDF export paths for the browser and server."
   ]
 }

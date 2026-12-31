@@ -14,14 +14,14 @@ export default function BraianPortfolioPage() {
     <div className="max-w-3xl mx-auto px-4 py-10">
       <div className="flex flex-col items-center text-center mb-6">
         <div className="flex items-center gap-2 mb-2 justify-center w-full">
-          <h1 className="text-4xl md:text-5xl font-bold leading-tight">
+          <h1 className="min-w-0 text-3xl sm:text-4xl md:text-5xl font-bold leading-tight">
             {project.title}
           </h1>
           <Tooltip content="GitHub" placement="top">
             <Button
               aria-label="View source code on GitHub"
               as="a"
-              className="p-1 rounded-full"
+              className="shrink-0 p-1 rounded-full"
               color="secondary"
               href={project.githubUrl}
               rel="noopener noreferrer"
@@ -56,7 +56,7 @@ export default function BraianPortfolioPage() {
       >
         <Cover
           alt={project.title}
-          className="object-cover w-full h-[280px] md:h-[350px]"
+          className="object-contain w-full h-auto md:h-[350px]"
           fallbackTitle={project.title}
           height={350}
           src={project.coverImage}
@@ -85,7 +85,7 @@ export default function BraianPortfolioPage() {
           )}
           {project.mainSections && (
             <>
-              <h3 className="font-semibold text-base mb-2">Main Sections</h3>
+              <h3 className="font-semibold text-base mb-2">Main sections</h3>
               <ul className="list-disc pl-6 space-y-1 text-base mb-4">
                 {project.mainSections.map((item: string) => (
                   <li key={item}>{item}</li>
@@ -93,7 +93,7 @@ export default function BraianPortfolioPage() {
               </ul>
             </>
           )}
-          <h3 className="font-semibold text-base mb-2">Tech Stack</h3>
+          <h3 className="font-semibold text-base mb-2">Tech stack</h3>
           <div className="flex flex-wrap gap-2 mb-4">
             {project.techStack.map((tech: string) => (
               <Chip key={tech} className="font-semibold" variant="flat">

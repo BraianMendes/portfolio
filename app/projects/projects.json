@@ -28,7 +28,7 @@
       "Performance drops with many simultaneous users.",
       "Requires stable internet connection for AI and WhatsApp Web."
     ],
-    "image": "/next.svg",
+    "image": "/projects/ai-client-reports.webp",
     "tags": [
       "AI",
       "WhatsApp Bot",
@@ -66,7 +66,7 @@
       "Local, limited database (not comprehensive).",
       "Not for real or production use."
     ],
-    "image": "/next.svg",
+    "image": "/projects/prescription-reader.webp",
     "tags": ["AI", "Healthcare", "OCR", "NLP"],
     "slug": "ai-medical-prescription-reader",
     "githubUrl": "https://github.com/BraianMendes/ai_medicine_prescription_reader"
@@ -93,7 +93,7 @@
     "limitations": [
       "Updating the collections requires editing JSON files and redeploying the site."
     ],
-    "image": "/next.svg",
+    "image": "/projects/portfolio.webp",
     "tags": ["Portfolio", "Web Development", "Frontend"],
     "slug": "braian-portfolio",
     "githubUrl": "https://github.com/BraianMendes/portfolio"

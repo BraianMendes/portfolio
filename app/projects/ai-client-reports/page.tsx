@@ -1,4 +1,5 @@
 "use client";
+
 import { Card, CardBody, Chip, Button, Tooltip } from "@heroui/react";
 
 import data from "./ai-client-reports.json";
@@ -13,14 +14,14 @@ export default function AIClientReportsPage() {
     <div className="max-w-4xl mx-auto px-4 py-10">
       <div className="flex flex-col items-center text-center mb-8">
         <div className="flex items-center gap-3 mb-3 justify-center w-full">
-          <h1 className="text-4xl md:text-5xl font-bold leading-tight">
+          <h1 className="min-w-0 text-3xl sm:text-4xl md:text-5xl font-bold leading-tight">
             {project.title}
           </h1>
           <Tooltip content="GitHub" placement="top">
             <Button
               aria-label="View source code on GitHub"
               as="a"
-              className="p-1 rounded-full"
+              className="shrink-0 p-1 rounded-full"
               color="secondary"
               href={project.githubUrl}
               rel="noopener noreferrer"
@@ -55,7 +56,7 @@ export default function AIClientReportsPage() {
       >
         <Cover
           alt={project.title}
-          className="object-cover w-full h-[280px] md:h-[400px]"
+          className="object-contain w-full h-auto md:h-[400px]"
           fallbackTitle={project.title}
           height={400}
           src={project.coverImage}
@@ -71,7 +72,7 @@ export default function AIClientReportsPage() {
             </h3>
             <p className="mb-6 text-lg leading-relaxed">{project.overview}</p>
 
-            <h4 className="font-semibold text-lg mb-3">How It Works</h4>
+            <h4 className="font-semibold text-lg mb-3">How it works</h4>
             <ul className="list-disc pl-6 space-y-2 text-base mb-6">
               {project.howItWorks.map((item, index) => (
                 <li key={index}>{item}</li>
@@ -99,13 +100,13 @@ export default function AIClientReportsPage() {
           <CardBody className="p-6">
             <h3 className="font-bold text-xl mb-4 flex items-center gap-2">
               <Database className="text-warning" size={24} />
-              RAG System (Retrieval-Augmented Generation)
+              Retrieval-augmented generation (RAG)
             </h3>
             <p className="mb-6 text-base leading-relaxed">
               {project.ragHighlights}
             </p>
 
-            <h4 className="font-semibold text-lg mb-3">Main Features</h4>
+            <h4 className="font-semibold text-lg mb-3">Main features</h4>
             <ul className="list-disc pl-6 space-y-2 text-base">
               {project.features.map((feature, index) => (
                 <li key={index}>{feature}</li>
@@ -118,7 +119,7 @@ export default function AIClientReportsPage() {
           <CardBody className="p-6">
             <h3 className="font-bold text-xl mb-4 flex items-center gap-2">
               <Zap className="text-success" size={24} />
-              Technical Architecture
+              Technical architecture
             </h3>
             <ul className="list-disc pl-6 space-y-2 text-base mb-6">
               {project.architecture.map((item, index) => (
@@ -132,7 +133,7 @@ export default function AIClientReportsPage() {
           <CardBody className="p-6">
             <h3 className="font-bold text-xl mb-4 flex items-center gap-2">
               <FileText className="text-primary" size={24} />
-              Technical Highlights
+              Technical highlights
             </h3>
             <ul className="list-disc pl-6 space-y-2 text-base mb-6">
               {project.technicalHighlights.map((highlight, index) => (
@@ -140,7 +141,7 @@ export default function AIClientReportsPage() {
               ))}
             </ul>
 
-            <h4 className="font-semibold text-lg mb-3">Current Limitations</h4>
+            <h4 className="font-semibold text-lg mb-3">Limitations</h4>
             <ul className="list-disc pl-6 space-y-1 text-base text-gray-600 dark:text-gray-400">
               {project.limitations.map((limitation, index) => (
                 <li key={index}>{limitation}</li>
