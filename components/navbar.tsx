@@ -18,6 +18,7 @@ import { Button } from "@heroui/button";
 import { Link } from "@heroui/link";
 import NextLink from "next/link";
 
+import styles from "@/components/ui.module.css";
 import { ShareButton } from "@/components/SharePage";
 import { Github } from "@/components/icons";
 import { siteConfig } from "@/config";
@@ -35,7 +36,7 @@ export const Navbar = ({ pages }: { pages: SharePage[] }) => {
 
   return (
     <HeroUINavbar
-      className="py-0"
+      className="border-b border-slate-300/10 bg-black/75 py-0"
       classNames={{ wrapper: "px-3 sm:px-6 gap-2 sm:gap-4" }}
       height="3rem"
       isMenuOpen={menuOpen}
@@ -62,7 +63,7 @@ export const Navbar = ({ pages }: { pages: SharePage[] }) => {
             <NavbarItem key={item.href}>
               <NextLink
                 aria-current={currentPage(pathname, item.href)}
-                className="inline-flex min-h-11 items-center text-sm text-default-500 hover:text-foreground aria-[current]:text-foreground aria-[current]:underline decoration-primary-400 decoration-2 underline-offset-8"
+                className="inline-flex min-h-11 items-center text-sm text-slate-400 hover:text-[#87c5ff] aria-[current]:text-white aria-[current]:underline decoration-[#429fff] decoration-2 underline-offset-8 motion-safe:transition-colors focus-visible:outline-2 focus-visible:outline-[#429fff]"
                 href={item.href}
               >
                 {item.label}
@@ -78,11 +79,11 @@ export const Navbar = ({ pages }: { pages: SharePage[] }) => {
             <Link
               isExternal
               aria-label="GitHub"
-              className="size-9 justify-center"
+              className={`${styles.icon} size-9 justify-center`}
               href={siteConfig.links.github}
               rel="noopener noreferrer"
             >
-              <Github className="text-default-500 w-5 h-5" />
+              <Github className="w-5 h-5" />
             </Link>
           </NavbarItem>
         )}
@@ -93,7 +94,7 @@ export const Navbar = ({ pages }: { pages: SharePage[] }) => {
           <Button
             isExternal
             as={Link}
-            className="text-sm font-normal px-3 py-1 h-8 min-h-0 rounded-[10px] border border-default-300 bg-transparent"
+            className={`${styles.control} text-sm font-medium px-3 py-1 h-8 min-h-0`}
             href={siteConfig.links.whatsapp}
             variant="flat"
           >
@@ -101,16 +102,16 @@ export const Navbar = ({ pages }: { pages: SharePage[] }) => {
           </Button>
         </NavbarItem>
         <NavbarItem className="lg:hidden">
-          <NavbarMenuToggle />
+          <NavbarMenuToggle className={`${styles.icon} size-9`} />
         </NavbarItem>
       </NavbarContent>
 
-      <NavbarMenu className="gap-1 px-10 pt-2">
+      <NavbarMenu className="gap-1 border-t border-slate-300/10 bg-gradient-to-b from-[#0d1c2c] via-[#080e15] to-black px-5 pt-4">
         {navItems.map((item) => (
           <NavbarMenuItem key={item.href}>
             <Link
               aria-current={currentPage(pathname, item.href)}
-              className="min-h-11 w-full font-normal aria-[current]:underline decoration-primary-400 decoration-2 underline-offset-8"
+              className={`${styles.option} w-full min-h-11 px-3 font-medium`}
               color="foreground"
               href={item.href}
               size="md"
@@ -123,7 +124,7 @@ export const Navbar = ({ pages }: { pages: SharePage[] }) => {
         <NavbarMenuItem className="md:hidden">
           <Link
             isExternal
-            className="min-h-11 w-full font-medium"
+            className={`${styles.action} mt-3 w-full`}
             href={siteConfig.links.whatsapp}
             rel="noopener noreferrer"
             size="md"

@@ -2,6 +2,7 @@
 
 import type { ProjectListItem } from "@/types/domain";
 
+import styles from "@/components/ui.module.css";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { getUILabel } from "@/config";
 
@@ -12,7 +13,9 @@ type Props = {
 export function ProjectGrid({ projects }: Props) {
   if (!projects.length) {
     return (
-      <div className="col-span-full text-center text-neutral-400 text-lg py-12">
+      <div
+        className={`${styles.surface} col-span-full text-center text-slate-300 text-base py-10`}
+      >
         {getUILabel("noProjects")}
       </div>
     );

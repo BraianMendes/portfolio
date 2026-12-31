@@ -7,10 +7,11 @@ import { usePathname } from "next/navigation";
 import { Popover, PopoverButton, PopoverPanel } from "@headlessui/react";
 import { ArrowUpRight, Check, Copy, Share2, Smartphone } from "lucide-react";
 
+import styles from "./ui.module.css";
+
 import { shareLinks } from "@/lib/sharing";
 
-const action =
-  "flex items-center gap-3 rounded-lg py-3 px-3 text-sm hover:bg-default-100 focus-visible:outline-primary";
+const action = `${styles.option} flex items-center gap-3 p-3 text-sm`;
 
 function Options({ page, close }: { page: SharePage; close: () => void }) {
   const [status, setStatus] = useState<"idle" | "copied" | "manual">("idle");
@@ -37,7 +38,7 @@ function Options({ page, close }: { page: SharePage; close: () => void }) {
 
   return (
     <>
-      <p className="px-3 py-2 text-xs text-default-500 line-clamp-2">{title}</p>
+      <p className="px-3 py-2 text-xs text-slate-400 line-clamp-2">{title}</p>
       <button className={action} type="button" onClick={copy}>
         {status === "copied" ? (
           <Check aria-hidden size={17} />
@@ -53,7 +54,7 @@ function Options({ page, close }: { page: SharePage; close: () => void }) {
           Copy the link manually
           <input
             readOnly
-            className="mt-1 w-full rounded bg-default-100 p-2"
+            className={`${styles.control} mt-1 w-full p-2`}
             value={url}
             onFocus={(event) => event.currentTarget.select()}
           />
@@ -71,7 +72,7 @@ function Options({ page, close }: { page: SharePage; close: () => void }) {
           {name}
           <ArrowUpRight
             aria-hidden
-            className="ml-auto text-default-400"
+            className="ml-auto text-blue-300"
             size={15}
           />
         </a>
@@ -96,7 +97,7 @@ export function ShareButton({ pages }: { pages: SharePage[] }) {
     <Popover key={pathname} className="flex">
       <PopoverButton
         aria-label="Share this page"
-        className="inline-flex size-9 items-center justify-center rounded-full text-default-500 hover:bg-default-100 hover:text-primary focus-visible:outline-primary focus-visible:outline-2 focus-visible:outline-offset-1 data-[open]:text-primary"
+        className={`${styles.icon} inline-flex size-9 items-center justify-center`}
         title="Share this page"
       >
         <Share2 aria-hidden size={18} strokeWidth={1.8} />
@@ -104,7 +105,7 @@ export function ShareButton({ pages }: { pages: SharePage[] }) {
       <PopoverPanel
         anchor={{ to: "bottom end", gap: 8, padding: 12 }}
         aria-label="Share this page"
-        className="z-[60] flex w-60 flex-col overflow-y-auto rounded-2xl border border-divider bg-content1 p-2 text-foreground shadow-xl"
+        className={`${styles.panel} z-[60] flex w-60 flex-col overflow-y-auto p-2 text-white`}
       >
         {({ close }) => <Options close={close} page={page} />}
       </PopoverPanel>
