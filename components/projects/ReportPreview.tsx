@@ -4,6 +4,8 @@ import { useRef } from "react";
 import Image from "next/image";
 import { Expand, X } from "lucide-react";
 
+import styles from "./project.module.css";
+
 const report = {
   src: "/projects/report-sample.webp",
   alt: "Example report: 216 of 240 support tickets were resolved. Of the 24 open tickets, 16 concern sign-in issues. The report suggests reviewing those first.",
@@ -15,11 +17,11 @@ export function ReportPreview() {
   const dialog = useRef<HTMLDialogElement>(null);
 
   return (
-    <figure>
+    <figure className={`${styles.surface} overflow-hidden p-2 sm:p-3`}>
       <button
         aria-haspopup="dialog"
         aria-label="Enlarge sample report"
-        className="group relative block w-full cursor-zoom-in overflow-hidden rounded-2xl border border-neutral-800 bg-black hover:border-blue-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400"
+        className={`${styles.preview} ${styles.interactive} group relative block w-full cursor-zoom-in overflow-hidden`}
         type="button"
         onClick={() => dialog.current?.showModal()}
       >
@@ -28,24 +30,29 @@ export function ReportPreview() {
           className="h-auto w-full"
           sizes="(min-width: 768px) 704px, 100vw"
         />
-        <span className="absolute right-2 top-2 rounded-lg border border-neutral-700 bg-neutral-950/90 p-2.5 text-neutral-200 group-hover:text-blue-300">
+        <span className="absolute right-2 top-2 flex size-9 items-center justify-center rounded-[10px] border border-slate-300/25 bg-[#090f17] text-slate-200 group-hover:border-blue-400 group-hover:text-blue-300 motion-safe:transition-colors">
           <Expand aria-hidden size={18} />
         </span>
       </button>
-      <figcaption className="mt-3 text-sm leading-relaxed text-neutral-400">
-        Sample output with fictional data. The report groups unresolved tickets
-        by issue and suggests what to review first.
+      <figcaption className="px-2 pb-1 pt-3 text-sm leading-relaxed text-slate-400 sm:px-3 sm:pb-1.5 sm:pt-4">
+        <strong className="font-medium text-blue-300">
+          Sample output with fictional data.
+        </strong>{" "}
+        The report groups unresolved tickets by issue and suggests what to
+        review first.
       </figcaption>
       <dialog
         ref={dialog}
         aria-label="Sample support report"
-        className="m-auto w-[min(96vw,1344px)] max-w-none rounded-xl border border-neutral-700 bg-neutral-950 text-white backdrop:bg-black/85"
+        className={`${styles.surface} m-auto w-[min(96vw,1344px)] max-w-none text-white backdrop:bg-black/85`}
       >
         <div className="flex items-center justify-between gap-2 pl-4 pr-1 py-1">
-          <span className="text-sm">Sample report · Fictional data</span>
+          <span className="text-sm font-medium text-blue-200">
+            Sample report · Fictional data
+          </span>
           <button
             aria-label="Close report"
-            className="flex size-11 shrink-0 items-center justify-center rounded-lg hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-blue-400"
+            className="flex size-11 shrink-0 items-center justify-center rounded-lg hover:bg-blue-400/10 hover:text-blue-300 focus-visible:outline-2 focus-visible:outline-blue-400"
             type="button"
             onClick={() => dialog.current?.close()}
           >
