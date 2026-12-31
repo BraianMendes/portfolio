@@ -1,9 +1,10 @@
 "use client";
 
-import { Card, CardBody, Chip, Button, Tooltip } from "@heroui/react";
+import { Card, CardBody, Chip, Button } from "@heroui/react";
 
 import data from "./braian-portfolio.json";
 
+import { ProjectHeader } from "@/components/projects/ProjectHeader";
 import Cover from "@/components/cover/Cover";
 import { Github } from "@/components/icons";
 
@@ -12,42 +13,7 @@ export default function BraianPortfolioPage() {
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-10">
-      <div className="flex flex-col items-center text-center mb-6">
-        <div className="flex items-center gap-2 mb-2 justify-center w-full">
-          <h1 className="min-w-0 text-3xl sm:text-4xl md:text-5xl font-bold leading-tight">
-            {project.title}
-          </h1>
-          <Tooltip content="GitHub" placement="top">
-            <Button
-              aria-label="View source code on GitHub"
-              as="a"
-              className="shrink-0 p-1 rounded-full"
-              color="secondary"
-              href={project.githubUrl}
-              rel="noopener noreferrer"
-              style={{ minWidth: 0, height: "40px" }}
-              target="_blank"
-              variant="light"
-            >
-              <Github size={28} />
-            </Button>
-          </Tooltip>
-        </div>
-        <h2 className="text-lg text-gray-400 mb-3 font-medium">
-          {project.subtitle}
-        </h2>
-        <div className="flex flex-wrap gap-2 justify-center mb-4">
-          {project.tags.map((tag: string) => (
-            <Chip
-              key={tag}
-              className="uppercase font-semibold tracking-wide"
-              variant="flat"
-            >
-              {tag}
-            </Chip>
-          ))}
-        </div>
-      </div>
+      <ProjectHeader project={project} />
 
       <Card
         isHoverable
@@ -111,7 +77,7 @@ export default function BraianPortfolioPage() {
             <Button
               as="a"
               className="shadow-md"
-              color="secondary"
+              color="primary"
               href={project.githubUrl}
               rel="noopener noreferrer"
               startContent={<Github size={20} />}

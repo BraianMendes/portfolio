@@ -1,7 +1,5 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import clsx from "clsx";
 
 interface SmartTagsProps {
@@ -104,8 +102,6 @@ export function SmartTags({
   maxVisibleTags = 3,
   className = "",
 }: SmartTagsProps) {
-  const [isExpanded, setIsExpanded] = useState(false);
-
   const allTags = Array.from(new Set([...tags, ...tools]));
   const sortedTags = sortTagsByPriority(allTags);
 
@@ -115,92 +111,26 @@ export function SmartTags({
 
   return (
     <div
-      className={clsx("relative", className)}
-      onMouseEnter={() => setIsExpanded(true)}
-      onMouseLeave={() => setIsExpanded(false)}
+      className={clsx(
+        "group/tags relative flex flex-wrap items-start gap-2",
+        className,
+      )}
     >
-      <div className="min-h-[3.5rem] relative overflow-hidden">
-        <div className="flex flex-wrap gap-2 items-start">
-          {visibleTags.map((tag, index) => {
-            const category = getTagCategory(tag);
-            const config = tagHierarchy[category];
-
-            return (
-              <motion.span
-                key={`visible-${tag}`}
-                animate={{ opacity: 1, scale: 1 }}
-                className={clsx(
-                  "px-2 py-1 rounded-md border transition-all duration-300",
-                  "hover:scale-105 cursor-default",
-                  "group-hover:shadow-lg group-hover:brightness-110",
-                  config.colors,
-                  config.size,
-                )}
-                initial={{ opacity: 0, scale: 0.8 }}
-                title={tag}
-                transition={{ delay: index * 0.05 }}
-              >
-                {tag}
-              </motion.span>
-            );
-          })}
-
-          {hasMoreTags && !isExpanded && (
-            <motion.div
-              animate={{ opacity: 1 }}
-              className="px-2 py-1 rounded-md border border-neutral-600 bg-neutral-800/50 text-neutral-400 text-xs font-medium cursor-pointer hover:bg-neutral-700/50 transition-all duration-300 group-hover:bg-neutral-700/70 group-hover:text-neutral-300 group-hover:border-neutral-500"
-              initial={{ opacity: 0 }}
-              title={`+${hiddenTags.length} more tags`}
-            >
-              +{hiddenTags.length}
-            </motion.div>
-          )}
-        </div>
-
-        <AnimatePresence>
-          {isExpanded && hasMoreTags && (
-            <motion.div
-              animate={{ opacity: 1, y: 0, height: "auto" }}
-              className="mt-2 flex flex-wrap gap-2 items-start"
-              exit={{ opacity: 0, y: -10, height: 0 }}
-              initial={{ opacity: 0, y: 10, height: 0 }}
-              transition={{ duration: 0.3, ease: "easeOut" }}
-            >
-              {hiddenTags.map((tag, index) => {
-                const category = getTagCategory(tag);
-                const config = tagHierarchy[category];
-
-                return (
-                  <motion.span
-                    key={`expanded-${tag}`}
-                    animate={{ opacity: 1, scale: 1, y: 0 }}
-                    className={clsx(
-                      "px-2 py-1 rounded-md border transition-all duration-200",
-                      "hover:scale-105 cursor-default",
-                      config.colors,
-                      config.size,
-                      "shadow-lg backdrop-blur-sm",
-                    )}
-                    exit={{ opacity: 0, scale: 0.8, y: -10 }}
-                    initial={{ opacity: 0, scale: 0.8, y: 10 }}
-                    title={tag}
-                    transition={{
-                      delay: index * 0.03,
-                      duration: 0.2,
-                      ease: "easeOut",
-                    }}
-                  >
-                    {tag}
-                  </motion.span>
-                );
-              })}
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
-
-      {hasMoreTags && !isExpanded && (
-        <div className="absolute bottom-0 left-0 right-0 h-2 bg-gradient-to-t from-neutral-900/50 to-transparent pointer-events-none" />
+      {visibleTags.map((tag) => (
+        <TagBadge key={tag} tag={tag} />
+      ))}
+      {hasMoreTags && (
+        <>
+          <span className="rounded-md border border-neutral-600 bg-neutral-800/50 px-2 py-1 text-xs font-medium text-neutral-300">
+            +{hiddenTags.length}
+          </span>
+          {/* Reveal additional tags above this row without reflowing the grid. */}
+          <div className="absolute inset-x-0 bottom-full hidden flex-wrap gap-1.5 rounded-lg border border-neutral-700 bg-neutral-950 p-2 shadow-xl group-hover/tags:flex group-focus-visible:flex">
+            {hiddenTags.map((tag) => (
+              <TagBadge key={tag} size="xs" tag={tag} />
+            ))}
+          </div>
+        </>
       )}
     </div>
   );
@@ -208,7 +138,7 @@ export function SmartTags({
 
 export function TagBadge({
   tag,
-  size = "sm",
+  size,
   variant = "auto",
 }: {
   tag: string;
@@ -229,10 +159,9 @@ export function TagBadge({
   return (
     <span
       className={clsx(
-        "rounded-md border transition-all duration-200",
-        "hover:scale-105 cursor-default",
+        "rounded-md border",
         config.colors,
-        sizeClasses[size],
+        size ? sizeClasses[size] : ["px-2 py-1", config.size],
       )}
       title={tag}
     >

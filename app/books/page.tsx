@@ -3,13 +3,13 @@
 import type { Book } from "@/lib/books/repository";
 
 import { useMemo } from "react";
-import { Card, CardBody, CardFooter, Input } from "@heroui/react";
-import clsx from "clsx";
+import { Card, CardBody, CardFooter } from "@heroui/react";
 
 import booksDataRaw from "./books.json";
 
+import { CollectionTopics } from "@/components/CollectionTopics";
 import { title } from "@/components/primitives";
-import { MultiSelectPopover } from "@/components/filters";
+import { CollectionFilters, MultiSelectPopover } from "@/components/filters";
 import { useToggleList } from "@/hooks/useToggleList";
 import { useSearchQuery } from "@/hooks/useSearchQuery";
 import { bookCategoryFilters, getFilterLabel } from "@/config";
@@ -83,13 +83,15 @@ export default function BooksPage() {
   return (
     <div className="px-4 sm:px-8 py-6 max-w-[1440px] mx-auto">
       <h1 className={`${title()} text-left`}>Books I Recommend</h1>
-      <div className="flex flex-wrap gap-4 mt-8 items-center">
-        <Input
-          className="max-w-xs rounded-xl bg-neutral-900 border border-neutral-700 text-sm focus:ring-primary-500"
-          placeholder="Search by title, author, area, year..."
-          value={searchText}
-          onChange={onSearchChange}
-        />
+      <CollectionFilters
+        filters={categoryFilters}
+        label="Categories:"
+        placeholder="Search by title, author, area, year..."
+        query={searchText}
+        selected={selectedCategories}
+        onSearch={onSearchChange}
+        onToggle={toggleCategoryFilter}
+      >
         <MultiSelectPopover<string>
           allLabel={getFilterLabel("allAreas")}
           items={allAreas}
@@ -104,37 +106,9 @@ export default function BooksPage() {
           selected={selectedYears}
           setSelected={setSelectedYears}
         />
-      </div>
+      </CollectionFilters>
 
-      <div className="flex flex-wrap gap-3 mt-6 items-center">
-        <span className="text-sm font-medium text-neutral-300 mr-2">
-          Categories:
-        </span>
-        {categoryFilters.map((filter) => {
-          const Icon = filter.icon;
-          const isSelected = selectedCategories.includes(filter.name);
-
-          return (
-            <button
-              key={filter.name}
-              className={clsx(
-                "flex items-center gap-2 px-3 py-2 rounded-lg border transition-all duration-200",
-                isSelected
-                  ? "bg-primary-500/20 border-primary-500 text-primary-300"
-                  : "bg-neutral-800/50 border-neutral-700 text-neutral-300 hover:bg-neutral-700/70 hover:border-neutral-600",
-              )}
-              title={`Filter by ${filter.name}`}
-              type="button"
-              onClick={() => toggleCategoryFilter(filter.name)}
-            >
-              <Icon size={16} />
-              <span className="text-sm font-medium">{filter.name}</span>
-            </button>
-          );
-        })}
-      </div>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-7 mt-10">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-7 mt-6 sm:mt-10">
         {filtered.length === 0 && (
           <div className="col-span-full text-center text-neutral-400 text-lg py-12">
             No books found.
@@ -143,37 +117,20 @@ export default function BooksPage() {
         {filtered.map((book) => (
           <Card
             key={book.slug}
-            isHoverable
-            className="flex flex-col transition hover:scale-[1.04] hover:shadow-xl rounded-2xl border border-neutral-800 bg-neutral-900"
+            className="flex flex-col rounded-2xl border border-neutral-800 bg-neutral-900"
           >
-            <CardBody className="p-0 flex flex-col">
+            <CardBody className="flex flex-col overflow-visible p-0">
               <h3 className="font-bold mt-4 mb-1 text-white leading-snug text-base px-4">
                 {book.title}
               </h3>
-            </CardBody>
-            <CardFooter className="flex flex-col items-start pt-3 pb-4 px-4 w-full">
-              <div className="text-xs text-neutral-400 mb-1">{book.author}</div>
-              <div className="flex flex-wrap gap-x-3 gap-y-1 mt-2 items-center">
-                {book.area.map((a, idx) => (
-                  <span
-                    key={a}
-                    className={
-                      idx === 0
-                        ? "text-sm font-semibold text-primary-300"
-                        : "text-sm text-primary-300"
-                    }
-                    title={a}
-                  >
-                    {a}
-                  </span>
-                ))}
-                <span className="text-xs text-neutral-400 ml-2">
-                  {book.year}
-                </span>
-              </div>
-              <div className="text-sm mt-2 text-gray-300 leading-relaxed">
+              <p className="px-4 text-xs text-neutral-400">{book.author}</p>
+              <p className="mt-3 px-4 text-sm leading-relaxed text-neutral-300">
                 {book.recommendation}
-              </div>
+              </p>
+            </CardBody>
+            <CardFooter className="mt-auto flex w-full flex-col items-start gap-2 p-4">
+              <CollectionTopics topics={book.area} />
+              <span className="text-xs text-neutral-400">{book.year}</span>
             </CardFooter>
           </Card>
         ))}

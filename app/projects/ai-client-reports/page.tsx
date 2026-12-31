@@ -1,9 +1,10 @@
 "use client";
 
-import { Card, CardBody, Chip, Button, Tooltip } from "@heroui/react";
+import { Card, CardBody, Button } from "@heroui/react";
 
 import data from "./ai-client-reports.json";
 
+import { ProjectHeader } from "@/components/projects/ProjectHeader";
 import Cover from "@/components/cover/Cover";
 import { Github, Bot, Database, FileText, Zap } from "@/components/icons";
 
@@ -12,42 +13,7 @@ export default function AIClientReportsPage() {
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-10">
-      <div className="flex flex-col items-center text-center mb-8">
-        <div className="flex items-center gap-3 mb-3 justify-center w-full">
-          <h1 className="min-w-0 text-3xl sm:text-4xl md:text-5xl font-bold leading-tight">
-            {project.title}
-          </h1>
-          <Tooltip content="GitHub" placement="top">
-            <Button
-              aria-label="View source code on GitHub"
-              as="a"
-              className="shrink-0 p-1 rounded-full"
-              color="secondary"
-              href={project.githubUrl}
-              rel="noopener noreferrer"
-              style={{ minWidth: 0, height: "40px" }}
-              target="_blank"
-              variant="light"
-            >
-              <Github size={28} />
-            </Button>
-          </Tooltip>
-        </div>
-        <h2 className="text-lg text-gray-400 mb-4 font-medium">
-          {project.subtitle}
-        </h2>
-        <div className="flex flex-wrap gap-2 justify-center mb-6">
-          {project.tags.map((tag) => (
-            <Chip
-              key={tag}
-              className="uppercase font-semibold tracking-wide"
-              variant="flat"
-            >
-              {tag}
-            </Chip>
-          ))}
-        </div>
-      </div>
+      <ProjectHeader project={project} />
 
       <Card
         isHoverable
@@ -67,7 +33,7 @@ export default function AIClientReportsPage() {
         <Card className="rounded-2xl shadow-xl">
           <CardBody className="p-6">
             <h3 className="font-bold text-xl mb-4 flex items-center gap-2">
-              <Bot className="text-secondary" size={24} />
+              <Bot className="text-blue-400" size={24} />
               Overview
             </h3>
             <p className="mb-6 text-lg leading-relaxed">{project.overview}</p>
@@ -83,7 +49,7 @@ export default function AIClientReportsPage() {
               <Button
                 as="a"
                 className="shadow-md"
-                color="secondary"
+                color="primary"
                 href={project.githubUrl}
                 rel="noopener noreferrer"
                 startContent={<Github size={20} />}
@@ -99,7 +65,7 @@ export default function AIClientReportsPage() {
         <Card className="rounded-2xl shadow-xl">
           <CardBody className="p-6">
             <h3 className="font-bold text-xl mb-4 flex items-center gap-2">
-              <Database className="text-warning" size={24} />
+              <Database className="text-blue-400" size={24} />
               Retrieval-augmented generation (RAG)
             </h3>
             <p className="mb-6 text-base leading-relaxed">
@@ -118,7 +84,7 @@ export default function AIClientReportsPage() {
         <Card className="rounded-2xl shadow-xl">
           <CardBody className="p-6">
             <h3 className="font-bold text-xl mb-4 flex items-center gap-2">
-              <Zap className="text-success" size={24} />
+              <Zap className="text-blue-400" size={24} />
               Technical architecture
             </h3>
             <ul className="list-disc pl-6 space-y-2 text-base mb-6">
@@ -132,7 +98,7 @@ export default function AIClientReportsPage() {
         <Card className="rounded-2xl shadow-xl">
           <CardBody className="p-6">
             <h3 className="font-bold text-xl mb-4 flex items-center gap-2">
-              <FileText className="text-primary" size={24} />
+              <FileText className="text-blue-400" size={24} />
               Technical highlights
             </h3>
             <ul className="list-disc pl-6 space-y-2 text-base mb-6">
