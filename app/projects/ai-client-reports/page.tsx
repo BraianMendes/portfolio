@@ -15,7 +15,7 @@ const stepIcons = {
 export default function AIClientReportsPage() {
   return (
     <article className="mx-auto max-w-3xl py-8 sm:px-4 sm:py-10">
-      <ProjectHeader showGithubLabel project={project} />
+      <ProjectHeader project={project} />
       <ReportPreview />
       <section className="my-9 sm:my-12">
         <h2 className="text-2xl font-semibold tracking-tight text-white">

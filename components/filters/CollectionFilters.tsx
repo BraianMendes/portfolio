@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 
-import { Check, Search } from "lucide-react";
-import clsx from "clsx";
+import { useRef } from "react";
+import { Check, Search, X } from "lucide-react";
 
+import styles from "@/components/ui.module.css";
 import { getUILabel } from "@/config";
 
 type Props = {
@@ -27,28 +28,48 @@ export function CollectionFilters({
   selected,
   onToggle,
 }: Props) {
+  const search = useRef<HTMLInputElement>(null);
+
   return (
-    <div className="mt-5 flex flex-col gap-3 sm:mt-7 sm:gap-4">
+    <div
+      className={`${styles.filterShelf} -mx-3 mt-5 p-3 sm:mx-0 sm:mt-7 sm:p-4`}
+    >
       <div className="flex flex-wrap items-center gap-2">
-        <label className="flex h-10 w-full items-center gap-2 rounded-xl border border-neutral-700 bg-neutral-900 px-3 text-neutral-400 focus-within:border-primary-400 focus-within:ring-1 focus-within:ring-primary-400 sm:max-w-xs">
-          <Search aria-hidden className="shrink-0" size={16} />
+        <div
+          className={`${styles.control} ${styles.search} flex h-11 w-full items-center gap-2 pl-3 pr-1 sm:h-10 sm:max-w-xs max-[374px]:gap-1.5 max-[374px]:pl-2`}
+        >
+          <Search aria-hidden className="shrink-0 text-blue-300" size={16} />
           <input
+            ref={search}
             aria-label={placeholder}
-            className="h-full min-w-0 flex-1 bg-transparent text-base text-neutral-100 outline-none placeholder:text-sm placeholder:text-neutral-400 sm:text-sm"
+            className="h-full min-w-0 flex-1 truncate bg-transparent text-base text-slate-100 outline-none placeholder:text-sm max-[374px]:placeholder:text-xs placeholder:text-slate-400 sm:text-sm"
             placeholder={placeholder}
             value={query}
             onChange={(event) => onSearch(event.target.value)}
           />
-        </label>
+          {query && (
+            <button
+              aria-label="Clear search"
+              className={`${styles.icon} size-9 shrink-0`}
+              type="button"
+              onClick={() => {
+                onSearch("");
+                search.current?.focus();
+              }}
+            >
+              <X aria-hidden size={16} />
+            </button>
+          )}
+        </div>
         {children}
       </div>
 
       <div
         aria-label={label}
-        className="flex flex-wrap items-center gap-1.5 sm:gap-2"
+        className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-slate-300/10 pt-3 sm:gap-2"
         role="group"
       >
-        <span className="mr-1 text-sm font-medium text-neutral-300">
+        <span className="mr-1 text-[11px] font-semibold uppercase tracking-widest text-slate-400 max-sm:w-full max-sm:mb-1">
           {label}
         </span>
         {filters.map(({ name, icon: Icon }) => {
@@ -59,17 +80,12 @@ export function CollectionFilters({
             <button
               key={name}
               aria-pressed={active}
-              className={clsx(
-                "inline-flex min-h-9 items-center gap-1.5 rounded-lg border px-2.5 py-1 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400",
-                active
-                  ? "border-blue-500 bg-blue-500/15 text-blue-200"
-                  : "border-neutral-700 bg-neutral-900/70 text-neutral-300 hover:border-neutral-600 hover:bg-neutral-800",
-              )}
+              className={`${styles.control} ${styles.chip} inline-flex min-h-10 sm:min-h-9 items-center gap-1.5 px-2.5 py-1 text-sm font-medium`}
               title={`${getUILabel("filterBy")} ${name}`}
               type="button"
               onClick={() => onToggle(name)}
             >
-              <Indicator aria-hidden size={16} />
+              <Indicator aria-hidden size={15} />
               {name}
             </button>
           );

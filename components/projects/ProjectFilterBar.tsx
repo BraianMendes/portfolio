@@ -1,5 +1,8 @@
 "use client";
 
+import { RotateCcw } from "lucide-react";
+
+import styles from "@/components/ui.module.css";
 import { CollectionFilters, MultiSelectPopover } from "@/components/filters";
 import { techFilters, getFilterLabel, getUILabel } from "@/config";
 
@@ -56,7 +59,7 @@ export function ProjectFilterBar({
       />
       {clearAll && (
         <button
-          className="min-h-10 rounded-lg px-2 text-sm text-neutral-300 hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-primary-400 disabled:text-neutral-500 disabled:hover:bg-transparent"
+          className={`${styles.option} inline-flex items-center gap-1.5 min-h-11 sm:min-h-10 px-2 text-sm enabled:text-blue-300 disabled:pointer-events-none disabled:opacity-60`}
           disabled={
             !searchText &&
             !selectedTags.length &&
@@ -66,6 +69,7 @@ export function ProjectFilterBar({
           type="button"
           onClick={clearAll}
         >
+          <RotateCcw aria-hidden size={14} />
           {getUILabel("reset")}
         </button>
       )}

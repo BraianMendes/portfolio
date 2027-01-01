@@ -1,8 +1,13 @@
+import styles from "./ui.module.css";
+
 export function CollectionTopics({ topics }: { topics: string[] }) {
   return (
-    <ul className="flex flex-wrap gap-x-3 gap-y-1 text-sm text-blue-300">
+    <ul className="flex flex-wrap gap-1.5">
       {topics.map((topic) => (
-        <li key={topic} className="first:font-semibold">
+        <li
+          key={topic}
+          className={`${styles.tag} max-w-full break-words px-1.5 py-0.5 text-xs`}
+        >
           {topic}
         </li>
       ))}

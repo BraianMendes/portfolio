@@ -37,7 +37,10 @@ export default async function ProjectsPage() {
             .sort((a, b) => a.title.localeCompare(b.title, "en"))
             .map((project) => (
               <li key={project.id}>
-                <a className="underline" href={`/projects/${project.slug}`}>
+                <a
+                  className="text-blue-300 underline underline-offset-4 hover:text-white"
+                  href={`/projects/${project.slug}`}
+                >
                   {project.title}
                 </a>
               </li>

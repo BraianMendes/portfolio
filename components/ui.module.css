@@ -1,0 +1,311 @@
+/* Same blue as the name on the home page. Keep the glow on active surfaces. */
+.surface {
+  border: 1px solid rgb(151 186 220 / 20%);
+  border-radius: 1rem;
+  background:
+    radial-gradient(ellipse 100% 66% at 20% 0%, #14355691, transparent),
+    linear-gradient(155deg, #0d1620, #090d12 58%, #080b0f);
+  box-shadow:
+    inset 0 1px 0 #ffffff08,
+    0 8px 24px #0003;
+}
+
+.interactive {
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+@media (hover: hover) {
+  .interactive:hover {
+    border-color: #429fff99;
+    box-shadow:
+      inset 0 1px 0 #88c8ff1a,
+      0 8px 26px #0070f324;
+  }
+}
+
+.interactive:focus-visible {
+  outline: 2px solid #429fff;
+  outline-offset: 4px;
+}
+
+.preview {
+  background: #050709;
+  border: 1px solid rgb(177 210 244 / 15%);
+  border-radius: 0.625rem;
+  box-shadow: 0 5px 14px #0004;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 0.375rem;
+  border: 1px solid rgb(158 194 233 / 15%);
+  background: rgb(142 181 220 / 7%);
+  color: #bdd0e4;
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .interactive {
+    transition: none;
+  }
+}
+
+/* Opaque backing for menus that open over a cover or text. */
+.panel {
+  background-color: #090f17;
+  border: 1px solid rgb(151 186 220 / 24%);
+  border-radius: 1rem;
+  box-shadow:
+    inset 0 1px 0 #ffffff08,
+    0 14px 44px #0009;
+}
+.control {
+  background: #0a1018;
+  border: 1px solid rgb(151 186 220 / 29%);
+  color: #d1deeb;
+  border-radius: 0.625rem;
+}
+.action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+  border-radius: 0.625rem;
+  border: 1px solid #60a5fa66;
+  background: #3b82f61a;
+  color: #75bbff;
+  font-size: 0.875rem;
+  font-weight: 500;
+  box-shadow: 0 4px 18px #0070f31f;
+}
+.icon {
+  color: #a7b8ca;
+  border-radius: 0.625rem;
+}
+.option {
+  border-radius: 0.5rem;
+  color: #d1deeb;
+}
+@media (hover: hover) {
+  .control:hover:not(:disabled),
+  .action:hover {
+    border-color: #429fffb3;
+    color: #c1e1ff;
+    background-color: #102036;
+  }
+  .option:hover,
+  .icon:hover {
+    color: #9bd0ff;
+    background-color: #429fff1a;
+  }
+}
+.control[aria-pressed="true"],
+.control.selected {
+  border-color: #429fff;
+  color: #a4d4ff;
+  background-color: #0d2036;
+}
+.option.selected,
+.icon[aria-expanded="true"] {
+  color: #8ac6ff;
+  background-color: #429fff1a;
+}
+.action:focus-visible,
+.control:focus-visible,
+.icon:focus-visible,
+.option:focus-visible,
+.option:has(input:focus-visible) {
+  outline: 2px solid #429fff;
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .control,
+  .action,
+  .icon,
+  .option {
+    transition:
+      color 160ms ease,
+      background-color 160ms ease,
+      border-color 160ms ease;
+  }
+}
+
+button.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.option[aria-current] {
+  background-color: #429fff1a;
+  color: #9bd0ff;
+  box-shadow: inset 2px 0 #429fff;
+}
+
+@media (forced-colors: active) {
+  .control[aria-pressed="true"],
+  .control.selected,
+  .option[aria-current] {
+    outline: 2px solid Highlight;
+  }
+}
+
+/* Shared row tracks align titles, summaries and topic dividers without clamping text. */
+.entry {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 1rem;
+}
+
+@supports (grid-template-rows: subgrid) {
+  .entry {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .entry > footer {
+    margin-top: 0;
+  }
+}
+
+.navLink {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 0.875rem;
+  color: #a7b8ca;
+}
+.navLink::after {
+  content: "";
+  position: absolute;
+  bottom: 0.3rem;
+  inset-inline: 0;
+  height: 2px;
+  border-radius: 999px;
+  background: #429fff;
+  transform: scaleX(0);
+}
+.navLink[aria-current] {
+  color: white;
+}
+.navLink[aria-current]::after {
+  transform: scaleX(1);
+  box-shadow: 0 1px 9px #429fff60;
+}
+.navLink:focus-visible {
+  outline: 2px solid #429fff;
+  outline-offset: 2px;
+}
+
+.menuToggle {
+  /* Keep the entire square tappable, including the corners of the rounded icon. */
+  position: relative;
+  border: 1px solid transparent;
+  -webkit-tap-highlight-color: transparent;
+}
+.menuToggle::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+}
+.menuToggle[aria-expanded="true"] {
+  border-color: #429fff66;
+}
+.mobileMenu {
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  max-height: calc(100vh - 3.125rem);
+  max-height: calc(100dvh - 3.125rem);
+  padding: 0.75rem max(0.75rem, env(safe-area-inset-right))
+    max(0.875rem, env(safe-area-inset-bottom))
+    max(0.75rem, env(safe-area-inset-left));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: linear-gradient(#0e1c2c, #080d14 65%);
+  border-block: 1px solid #97badc38;
+  border-radius: 0 0 1rem 1rem;
+  box-shadow: 0 24px 40px #000a;
+}
+.mobileMenu li + li {
+  margin-top: 0.25rem;
+}
+@media (hover: hover) {
+  .navLink:hover {
+    color: #9bd0ff;
+  }
+  .navLink:hover::after {
+    transform: scaleX(1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .navLink::after {
+    transition: transform 0.16s ease;
+  }
+}
+
+/* Distinguish adjustable filters from static topic labels. */
+.filterShelf {
+  border: 1px solid #97badc33;
+  border-radius: 1rem;
+  background: linear-gradient(115deg, #101e2ec9, #0b111ae0 55%, #0b111aca);
+  box-shadow:
+    inset 0 1px 0 #ffffff08,
+    0 6px 20px #0002;
+}
+
+.filterShelf .search {
+  background: #050a11;
+  box-shadow: inset 0 2px 5px #0005;
+}
+.search:focus-within {
+  border-color: #429fff;
+  outline: 2px solid #429fff55;
+  outline-offset: 1px;
+}
+
+.filterShelf .chip {
+  border-radius: 999px;
+  background-color: #9bcaff08;
+  border-color: #97badc36;
+  color: #bfcee1;
+}
+
+.chip svg {
+  color: #93b7da;
+}
+@media (hover: hover) {
+  .filterShelf .chip:hover {
+    background-color: #429fff18;
+    border-color: #429fff80;
+    color: white;
+  }
+}
+.filterShelf .chip[aria-pressed="true"] {
+  border-color: #429fffb3;
+  background: linear-gradient(#174372, #102842);
+  box-shadow:
+    inset 0 1px 0 #ffffff12,
+    0 2px 12px #0070f31f;
+  color: #e5f2ff;
+}
+
+.count {
+  min-width: 1.25rem;
+  padding-inline: 0.25rem;
+  border-radius: 999px;
+  background: #429fff38;
+  color: #c5e4ff;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25rem;
+}

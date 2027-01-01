@@ -35,11 +35,11 @@ describe("share actions", () => {
       ({ href }) => new URL(href),
     );
 
-    expect([...linkedIn.searchParams]).toEqual([["url", page.url]]);
-    expect([...whatsapp.searchParams]).toEqual([
+    expect(Array.from(linkedIn.searchParams)).toEqual([["url", page.url]]);
+    expect(Array.from(whatsapp.searchParams)).toEqual([
       ["text", page.title + "\n" + page.url],
     ]);
-    expect([...x.searchParams]).toEqual([
+    expect(Array.from(x.searchParams)).toEqual([
       ["text", page.title],
       ["url", page.url],
     ]);

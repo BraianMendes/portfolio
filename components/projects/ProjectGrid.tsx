@@ -2,6 +2,9 @@
 
 import type { ProjectListItem } from "@/types/domain";
 
+import { SearchX } from "lucide-react";
+
+import styles from "@/components/ui.module.css";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { getUILabel } from "@/config";
 
@@ -12,7 +15,11 @@ type Props = {
 export function ProjectGrid({ projects }: Props) {
   if (!projects.length) {
     return (
-      <div className="col-span-full text-center text-neutral-400 text-lg py-12">
+      <div
+        className={`${styles.surface} col-span-full text-center text-slate-300 text-base py-10`}
+        role="status"
+      >
+        <SearchX aria-hidden className="mx-auto mb-3 text-blue-300" size={24} />
         {getUILabel("noProjects")}
       </div>
     );
