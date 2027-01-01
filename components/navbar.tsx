@@ -4,20 +4,11 @@ import type { SharePage } from "@/lib/sharing";
 
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
-import {
-  Navbar as HeroUINavbar,
-  NavbarContent,
-  NavbarMenu,
-  NavbarMenuToggle,
-  NavbarBrand,
-  NavbarItem,
-  NavbarMenuItem,
-} from "@heroui/navbar";
-import { Button } from "@heroui/button";
-import { Link } from "@heroui/link";
+import { useEffect, useId, useRef, useState } from "react";
+import { Menu, X } from "lucide-react";
 import NextLink from "next/link";
 
+import styles from "@/components/ui.module.css";
 import { ShareButton } from "@/components/SharePage";
 import { Github } from "@/components/icons";
 import { siteConfig } from "@/config";
@@ -29,110 +20,156 @@ function currentPage(pathname: string, href: string) {
   if (href !== "/" && pathname.startsWith(href + "/")) return "location";
 }
 
-export const Navbar = ({ pages }: { pages: SharePage[] }) => {
+function MobileNavigation() {
   const pathname = usePathname();
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
+  const panelId = useId();
+  const container = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const ToggleIcon = open ? X : Menu;
+
+  function close() {
+    setOpen(false);
+  }
+
+  useEffect(() => {
+    if (!open) return;
+
+    // A mobile browser may resize while opening the menu. Only dismiss at lg.
+    const desktop = window.matchMedia("(min-width: 1024px)");
+
+    function dismissOutside(event: Event) {
+      if (
+        event.target instanceof Node &&
+        !container.current?.contains(event.target)
+      ) {
+        close();
+      }
+    }
+    function dismissOnEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        close();
+        trigger.current?.focus({ preventScroll: true });
+      }
+    }
+
+    desktop.addEventListener("change", close);
+    document.addEventListener("pointerdown", dismissOutside, true);
+    document.addEventListener("focusin", dismissOutside);
+    document.addEventListener("keydown", dismissOnEscape);
+
+    return () => {
+      desktop.removeEventListener("change", close);
+      document.removeEventListener("pointerdown", dismissOutside, true);
+      document.removeEventListener("focusin", dismissOutside);
+      document.removeEventListener("keydown", dismissOnEscape);
+    };
+  }, [open]);
 
   return (
-    <HeroUINavbar
-      className="py-0"
-      classNames={{ wrapper: "px-3 sm:px-6 gap-2 sm:gap-4" }}
-      height="3rem"
-      isMenuOpen={menuOpen}
-      maxWidth="xl"
-      position="sticky"
-      onMenuOpenChange={setMenuOpen}
-    >
-      <NavbarContent className="basis-1/5 sm:basis-full" justify="start">
-        <NavbarBrand as="li" className="gap-2 max-w-fit">
-          <NextLink
-            aria-label={`${siteConfig.author} — Home`}
-            className="flex items-center gap-2 whitespace-nowrap"
-            href="/"
-            onClick={() => setMenuOpen(false)}
+    <div ref={container} className="flex lg:hidden">
+      <button
+        ref={trigger}
+        aria-controls={panelId}
+        aria-expanded={open}
+        aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+        className={`${styles.icon} ${styles.menuToggle} inline-flex size-11 touch-manipulation items-center justify-center`}
+        type="button"
+        onClick={() => setOpen((value) => !value)}
+      >
+        <ToggleIcon
+          aria-hidden
+          className="pointer-events-none"
+          size={21}
+          strokeWidth={1.8}
+        />
+      </button>
+      <ul className={styles.mobileMenu} hidden={!open} id={panelId}>
+        {navItems.map((item) => (
+          <li key={item.href}>
+            <NextLink
+              aria-current={currentPage(pathname, item.href)}
+              className={`${styles.option} flex min-h-12 items-center justify-between px-4 font-medium`}
+              href={item.href}
+              onClick={close}
+            >
+              {item.label}
+            </NextLink>
+          </li>
+        ))}
+        <li className="mt-2 border-t border-slate-300/10 pt-3 md:hidden">
+          <a
+            className={`${styles.action} w-full`}
+            href={siteConfig.links.whatsapp}
+            rel="noopener noreferrer"
+            target="_blank"
+            onClick={close}
           >
-            <Image unoptimized alt="" height={30} src="/icon.svg" width={30} />
-            <span className="text-sm font-semibold tracking-tight max-[320px]:hidden max-[374px]:text-xs">
-              {siteConfig.author}
-            </span>
-          </NextLink>
-        </NavbarBrand>
-        <ul className="hidden lg:flex gap-6 justify-start ml-6">
+            Contact Me
+          </a>
+        </li>
+      </ul>
+    </div>
+  );
+}
+
+export const Navbar = ({ pages }: { pages: SharePage[] }) => {
+  const pathname = usePathname();
+
+  return (
+    <nav
+      aria-label="Main navigation"
+      className="sticky top-0 z-40 shrink-0 border-b border-slate-300/10 bg-black/85 backdrop-blur-xl"
+    >
+      <div className="mx-auto flex h-12 max-w-[1280px] items-center gap-2 px-2 sm:gap-4 sm:px-6">
+        <NextLink
+          aria-label={`${siteConfig.author} — Home`}
+          className="flex items-center gap-2 whitespace-nowrap"
+          href="/"
+        >
+          <Image unoptimized alt="" height={30} src="/icon.svg" width={30} />
+          <span className="text-sm font-semibold tracking-tight max-[320px]:hidden max-[374px]:text-xs">
+            {siteConfig.author}
+          </span>
+        </NextLink>
+
+        <ul className="ml-6 hidden items-center gap-6 lg:flex">
           {navItems.map((item) => (
-            <NavbarItem key={item.href}>
+            <li key={item.href}>
               <NextLink
                 aria-current={currentPage(pathname, item.href)}
-                className="inline-flex min-h-11 items-center text-sm text-default-500 hover:text-foreground aria-[current]:text-foreground aria-[current]:underline decoration-primary-400 decoration-2 underline-offset-8"
+                className={styles.navLink}
                 href={item.href}
               >
                 {item.label}
               </NextLink>
-            </NavbarItem>
+            </li>
           ))}
         </ul>
-      </NavbarContent>
-
-      <NavbarContent className="gap-1 sm:gap-3" justify="end">
-        {pathname !== "/" && (
-          <NavbarItem className="flex items-center">
-            <Link
-              isExternal
+        <div className="ml-auto flex shrink-0 items-center sm:gap-2">
+          {pathname !== "/" && (
+            <a
               aria-label="GitHub"
-              className="size-9 justify-center"
+              className={`${styles.icon} inline-flex size-11 items-center justify-center`}
               href={siteConfig.links.github}
               rel="noopener noreferrer"
+              target="_blank"
             >
-              <Github className="text-default-500 w-5 h-5" />
-            </Link>
-          </NavbarItem>
-        )}
-        <NavbarItem className="flex">
+              <Github aria-hidden size={20} />
+            </a>
+          )}
           <ShareButton pages={pages} />
-        </NavbarItem>
-        <NavbarItem className="hidden md:flex">
-          <Button
-            isExternal
-            as={Link}
-            className="text-sm font-normal px-3 py-1 h-8 min-h-0 rounded-[10px] border border-default-300 bg-transparent"
-            href={siteConfig.links.whatsapp}
-            variant="flat"
-          >
-            Contact Me
-          </Button>
-        </NavbarItem>
-        <NavbarItem className="lg:hidden">
-          <NavbarMenuToggle />
-        </NavbarItem>
-      </NavbarContent>
-
-      <NavbarMenu className="gap-1 px-10 pt-2">
-        {navItems.map((item) => (
-          <NavbarMenuItem key={item.href}>
-            <Link
-              aria-current={currentPage(pathname, item.href)}
-              className="min-h-11 w-full font-normal aria-[current]:underline decoration-primary-400 decoration-2 underline-offset-8"
-              color="foreground"
-              href={item.href}
-              size="md"
-              onPress={() => setMenuOpen(false)}
-            >
-              {item.label}
-            </Link>
-          </NavbarMenuItem>
-        ))}
-        <NavbarMenuItem className="md:hidden">
-          <Link
-            isExternal
-            className="min-h-11 w-full font-medium"
+          <a
+            className={`${styles.control} hidden min-h-9 items-center gap-1.5 px-3 text-sm font-medium md:inline-flex`}
             href={siteConfig.links.whatsapp}
             rel="noopener noreferrer"
-            size="md"
-            onPress={() => setMenuOpen(false)}
+            target="_blank"
           >
             Contact Me
-          </Link>
-        </NavbarMenuItem>
-      </NavbarMenu>
-    </HeroUINavbar>
+          </a>
+          <MobileNavigation key={pathname} />
+        </div>
+      </div>
+    </nav>
   );
 };

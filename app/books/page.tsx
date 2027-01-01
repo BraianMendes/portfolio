@@ -3,10 +3,11 @@
 import type { Book } from "@/lib/books/repository";
 
 import { useMemo } from "react";
-import { Card, CardBody, CardFooter } from "@heroui/react";
+import { BookOpen, CalendarDays, SearchX } from "lucide-react";
 
 import booksDataRaw from "./books.json";
 
+import styles from "@/components/ui.module.css";
 import { CollectionTopics } from "@/components/CollectionTopics";
 import { title } from "@/components/primitives";
 import { CollectionFilters, MultiSelectPopover } from "@/components/filters";
@@ -110,29 +111,47 @@ export default function BooksPage() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-7 mt-6 sm:mt-10">
         {filtered.length === 0 && (
-          <div className="col-span-full text-center text-neutral-400 text-lg py-12">
+          <div
+            className={`${styles.surface} col-span-full text-center text-slate-300 text-base py-10`}
+            role="status"
+          >
+            <SearchX
+              aria-hidden
+              className="mx-auto mb-3 text-blue-300"
+              size={24}
+            />
             No books found.
           </div>
         )}
         {filtered.map((book) => (
-          <Card
+          <article
             key={book.slug}
-            className="flex flex-col rounded-2xl border border-neutral-800 bg-neutral-900"
+            className={`${styles.surface} ${styles.entry} p-4`}
           >
-            <CardBody className="flex flex-col overflow-visible p-0">
-              <h3 className="font-bold mt-4 mb-1 text-white leading-snug text-base px-4">
+            <div>
+              <h3 className="mb-1.5 text-balance text-lg font-semibold leading-snug tracking-tight text-white">
                 {book.title}
               </h3>
-              <p className="px-4 text-xs text-neutral-400">{book.author}</p>
-              <p className="mt-3 px-4 text-sm leading-relaxed text-neutral-300">
-                {book.recommendation}
+              <p className="flex items-start gap-1.5 text-sm leading-relaxed text-slate-300">
+                <BookOpen
+                  aria-hidden
+                  className="mt-1 shrink-0 text-blue-300"
+                  size={14}
+                />
+                {book.author}
               </p>
-            </CardBody>
-            <CardFooter className="mt-auto flex w-full flex-col items-start gap-2 p-4">
+            </div>
+            <p className="text-sm text-pretty leading-relaxed text-slate-300">
+              {book.recommendation}
+            </p>
+            <footer className="mt-auto flex flex-col items-start gap-3 border-t border-slate-300/10 pt-3.5">
               <CollectionTopics topics={book.area} />
-              <span className="text-xs text-neutral-400">{book.year}</span>
-            </CardFooter>
-          </Card>
+              <span className="mt-auto inline-flex items-center gap-1.5 text-xs font-medium tabular-nums text-slate-400">
+                <CalendarDays aria-hidden size={14} />
+                {book.year}
+              </span>
+            </footer>
+          </article>
         ))}
       </div>
     </div>

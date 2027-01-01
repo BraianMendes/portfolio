@@ -4,7 +4,7 @@ import type { ProjectListItem } from "@/types/domain";
 
 import Link from "next/link";
 
-import styles from "./project.module.css";
+import styles from "../ui.module.css";
 
 import Cover from "@/components/cover/Cover";
 import { Github } from "@/components/icons";
